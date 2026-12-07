@@ -1,0 +1,481 @@
+---
+title: "Unit 5: Star Wars Email Data"
+subtitle: "Day 1 Class Notes — Student Version"
+author: "DS 250"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 2
+    number-sections: false
+execute:
+  warning: false
+---
+
+## Goals
+
+Today you will:
+
+- load a CSV file that has metadata and a two-row header before its observations;
+- use regular expressions and `str.extract` to recover names and email domains;
+- validate the extracted columns and summarize domain counts.
+
+## 1. Load the Star Wars data
+
+The file has 10 metadata rows followed by two rows that together make up the column headers. The data begins after those rows. First, inspect the file using a spreadsheet or text editor. Then fill in the `skip_rows` values below and explain what each value skips.
+
+**Prompt:** Why can we not read this file with the default `read_csv` settings and expect the column names and first data row to be correct?
+
+```{python}
+import polars as pl
+
+data_url = "https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv"
+
+# Read the first of the two header rows. The metadata rows come first.
+a = pl.Series(
+    pl.read_csv(
+        data_url,
+        skip_rows=10,
+        n_rows=1,
+        has_header=False,
+        encoding="utf8-lossy",
+    ).row(0)
+)
+```
+
+```{python}
+# Clean the first header row. This setup is provided because the headers
+# contain duplicated question text and one invalid UTF-8 character.
+a[2] = "seen_any"
+```
+
+```{python}
+a = (
+    a.str.replace(r".+seen.+", "seen_")
+     .str.replace(r".+rank.+", "rank_")
+     .str.replace(r"(.+favorably.+)", "fav_")
+     .fill_null(strategy="forward")
+     .str.replace(r".+(fan.+)\?", "${1}")
+     .str.replace("\uFFFD+", "")
+     .str.strip_chars()
+     .str.to_lowercase()
+     .str.replace_all(" ", "_")
+     .str.replace(r"location(.+)", "location")
+)
+```
+
+```{python}
+a[3] = "star_wars_fan"
+a[30] = "who_shot_first"
+a[31] = "know_expanded_universe"
+a[32] = "expanded_universe_fan"
+a[33] = "star_trek_fan"
+```
+
+```{python}
+# Read and clean the second header row.
+b = pl.Series(
+    pl.read_csv(
+        data_url,
+        skip_rows=11,
+        n_rows=1,
+        has_header=False,
+        encoding="utf8-lossy",
+    ).row(0)
+)
+```
+
+```{python}
+b = (
+    b.str.replace(r"Star Wars: (Episode \w+) .+", "${1}")
+     .str.replace("Response", "")
+     .str.replace_all(" ", "_")
+     .fill_null("")
+     .str.strip_chars()
+)
+```
+
+```{python}
+# Combine the two header rows, then read the observations.
+new_names = (a + b).to_list()
+df = pl.read_csv(
+    data_url,
+    skip_rows=12,
+    has_header=False,
+    new_columns=new_names,
+)
+```
+
+**Check your result:** Does the first row shown look like a survey response rather than another header row? What does `df.shape` tell you?
+
+## 2. Extract names and domains from email addresses
+
+The local part is the text before `@`. In this data, first and last names are separated by one or more digits, underscores, or periods. The domain is the text after `@`.
+
+In a regular expression, parentheses create a capture group. `str.extract(pattern, group_index)` returns the text captured by the selected group. Complete the patterns and group indexes below.
+
+```{python}
+# Validation: check that the data loaded and that the email column is present.
+print("Shape:", df.shape)
+print("Email column present:", "email" in df.columns)
+df.select("email").head()
+```
+
+**Prompt:** What characters can separate the names? Which part of the email address identifies the domain?
+
+```{python}
+df_named = df.with_columns(
+    pl.col("email")
+      .str.extract(r"^([[:alpha:]]+)[0-9_.]+", group_index=1)
+      .alias("first_name"),
+    #   Group index indicates the set of parenthesis in the redex you're referencing
+    pl.col("email")
+      .str.extract(r"^[[:alpha:]]+[0-9_.]+([[:alpha:]]+)@", group_index=1)
+      .alias("last_name"),
+    pl.col("email")
+      .str.extract(r"@(.+)$", group_index=1)
+      .str.strip_chars()
+      .str.to_lowercase()
+      .alias("email_domain"),
+)
+
+df_named.select("email", "first_name", "last_name", "email_domain").head(5)
+```
+
+**Validation prompts:**
+
+1. Check whether any extracted first names, last names, or domains are null. What might a null tell you about a regex pattern?
+2. Check whether all domain values are lowercase.
+3. Compare several extracted names with their original email addresses. Do the results make sense?
+
+```{python}
+# Fill in the column names to check for missing values.
+df_named.select(
+    pl.col("first_name").null_count().alias("missing_first_names"),
+    pl.col("last_name").null_count().alias("missing_last_names"),
+    pl.col("email_domain").null_count().alias("missing_domains"),
+)
+```
+
+```{python}
+# Fill in the domain column and complete the lowercase check.
+df_named.select(
+    pl.col("email_domain").str.to_lowercase().eq(pl.col("email_domain")).all().alias("domains_are_lowercase")
+)
+```
+
+## 3. Count respondents by email domain
+
+Group the rows by `email_domain` and count the number of rows in each group. Sort the result so the most frequently used domains appear first.
+
+**Prompt:** Why should we make the domains lowercase before counting them?
+
+```{python}
+domain_counts = (
+    df_named
+      .group_by("email_domain")
+      .agg(pl.len().alias("respondent_count"))
+      .sort("respondent_count", descending=True)
+)
+domain_counts
+```
+
+**Final validation:** The sum of the domain counts should equal the number of rows in `df_named`. Fill in the expression that checks this.
+
+```{python}
+domain_counts.select(pl.col("respondent_count").sum())
+df_named.height
+```
+
+In your report, include the five-row email/name/domain table and the domain-count table in the **Methods** section or an **Appendix**.
+
+## Nov 23 Starting point
+
+Continue from Task 1, where you loaded the survey and created `df_named`. This notebook also uses `polars.selectors` as `cs` to select the movie-seen and favorability columns.
+
+```{python}
+import polars as pl
+import polars.selectors as cs
+```
+
+## 1. Keep respondents who have seen at least one film
+
+Do not use the survey's `seen_any` question. Instead, check the six episode-specific `seen_` columns. A non-null response means the respondent answered whether they had seen that film.
+
+**Prompt:** Why is it more reliable to use the six film-specific questions than the `seen_any` column for the required count?
+
+```{python}
+df_seen_any = df_named.filter(
+    # Returns true if any of the included are true
+    pl.any_horizontal(
+        cs.starts_with("seen_Episode_").is_not_null()
+    )
+)
+
+print("Respondents who saw at least one film:", df_seen_any.height)
+```
+
+**Check:** The result should contain **835 respondents**. If it does not, inspect the selected column names and confirm that you did not include `seen_any`.
+
+## 2. Recode categorical variables as numbers
+
+The number assigned to each category is a coding choice. Here, age and income ranges use their lower endpoints. Education is represented by an approximate number of years of schooling. Favorability uses 5 for very favorable and 1 for very unfavorable; unfamiliar is coded as 3 for this exercise.
+
+For education, use these approximate schooling values as a guide: 9 for less than high school, 12 for high school, 14 for some college or an associate degree, 16 for a bachelor's degree, and 19 for a graduate degree.
+
+### Inspect the categories first
+
+```{python}
+# Review the distinct labels before deciding how to code them.
+df_seen_any.select(
+    pl.col("age").unique().sort(),
+)
+df_seen_any.select(pl.col("education").unique().sort())
+df_seen_any.select(pl.col("household_income").unique().sort())
+
+# List the distinct response labels in each favorability column.
+fav_cols = [col for col in df_seen_any.columns if col.startswith("fav_")]
+for col in fav_cols:
+    print(col, df_seen_any.get_column(col).unique().to_list())
+```
+
+### Set up the ordinal codes
+
+Fill in the numeric code for each education and favorability category.
+
+```{python}
+edu_map = {
+    "Less than high school degree": 9,
+    "High school degree": 12,
+    "Some college or Associate degree": 14,
+    "Bachelor degree": 16,
+    "Graduate degree": 19,
+}
+
+fav_map = {
+    "Very favorably": 5,
+    "Somewhat favorably": 4,
+    "Neither favorably nor unfavorably (neutral)": 3,
+    "Unfamiliar (N/A)": 3,
+    "Somewhat unfavorably": 2,
+    "Very unfavorably": 1,
+}
+```
+
+### Create numeric columns and remove the categorical originals
+
+The age pattern captures the first two-digit number in the range. The income pattern captures the first dollar amount; removing commas allows it to be converted to an integer. For example, a range beginning at `$25,000` is represented by `25000`.
+
+```{python}
+# Save the names of all favorability columns before recoding them.
+fav_cols = [col for col in df_seen_any.columns if col.startswith("fav_")]
+
+# Build one expression for each favorability column.
+fav_numeric_exprs = [
+    pl.col(col)
+      .replace_strict(fav_map)
+      .cast(pl.Int16)
+      .alias(f"{col}_num")
+    for col in fav_cols
+]
+
+df_prep = (
+    df_seen_any
+      .with_columns(
+          # Use the lower endpoint of the age range as the numeric age value.
+          pl.col("age")
+            .str.extract(r"(\d{2})", group_index=1)
+            .cast(pl.Int64)
+            .alias("age_num"),
+
+          # Replace each education label with its chosen ordinal code.
+          pl.col("education")
+            .replace_strict(edu_map)
+            .cast(pl.Int64)
+            .alias("education_num"),
+
+          # Extract the first dollar amount, remove commas, and convert to integer.
+          pl.col("household_income")
+            .str.extract(r"\$([\d,]+)", group_index=1)
+            .str.replace_all(",", "")
+            .cast(pl.Int64)
+            .alias("income_num"),
+
+          # Apply the ordinal favorability map to every favorability column.
+          *fav_numeric_exprs,
+      )
+      # Drop the old categorical fields after their numeric versions exist.
+      .drop(["age", "education", "household_income", *fav_cols])
+)
+
+df_prep.select("age_num", "education_num", "income_num").head()
+```
+
+**Prompts:**
+
+1. What does a `null` in `income_num` mean? Check the original income labels for any category that does not contain a dollar amount.
+2. Why is `replace_strict` useful here? What happens if a category is missing from the mapping dictionary?
+3. Explain why these numeric values preserve an ordering, even though the distances between categories are not necessarily equal.
+
+### Validate and show the reformatted data
+
+```{python}
+# Count missing values in the new numeric columns.
+df_prep = df_prep.with_columns(
+    pl.col("age_num").is_null().cast(pl.Int8).alias("missing_age"),
+    pl.col("education_num").is_null().cast(pl.Int8).alias("missing_education"),
+    pl.col("income_num").is_null().cast(pl.Int8).alias("missing_income"),
+)
+df_prep.head()
+```
+
+```{python}
+# Confirm that the original categorical columns were removed.
+removed_columns = ["age", "education", "household_income", *fav_cols]
+print("Original categorical columns remain:", any(c in df_prep.columns for c in removed_columns))
+```
+
+```{python}
+# Show a small excerpt with demographic and recoded favorability values.
+numeric_fav_cols = [f"{col}_num" for col in fav_cols]
+df_prep.select("age_num", "education_num", "income_num", *numeric_fav_cols).head()
+```
+
+In your final report, include an excerpt of `df_prep` and a short description of your coding choices, including how you handled age, education, income, favorability, and any null values.
+
+# Nov 30 Start Point - Task 3
+
+# Task 3: One-hot encode and predict household income
+
+Today's focus is to finish preparing features, create a binary target, and train a model that reaches at least 55% test accuracy.
+
+## 1. Create the target and prepare predictors
+
+Rows without a numeric income value cannot be assigned to either target group, so filter them out. The target is 1 if income is $50,000 or more and 0 otherwise.
+
+```{python}
+df_model = (
+    df_prep
+      .filter(pl.col("income_num").is_not_null())
+      .with_columns(
+          (pl.col("income_num") >= 50000)
+            .cast(pl.Int8)
+            .alias("income_50k_plus")
+      )
+)
+
+print("Rows available for modeling:", df_model.height)
+df_model.select(pl.col("income_50k_plus").value_counts())
+```
+
+**Fill in:** The target label equals 1 for income of $50,000 or more and 0 for income below $50,000.
+
+Drop respondent IDs, names, email information, and the income amount used to make the target. `income_num` must be removed from the predictors to prevent the model from being given the answer.
+
+```{python}
+# Add the identifier, name, email, source-income, and target column names to this list.
+columns_to_drop = [
+    "respondentid",
+    "first_name",
+    "last_name",
+    "email",
+    "income_num",
+    "income_50k_plus",
+]
+
+X_base = df_model.drop(columns_to_drop)
+y = df_model.get_column("income_50k_plus").to_numpy()
+
+print("Predictor columns before encoding:", X_base.width)
+print("Target labels:", sorted(set(y)))
+```
+
+**Prompt:** Why must we remove both `income_num` and `income_50k_plus` from `X_base`?
+
+## 2. One-hot encode remaining text columns
+
+One-hot encoding creates a 0/1 indicator column for each category. Numeric columns can remain numeric.
+
+```{python}
+# Select string columns for one-hot encoding.
+X_categorical = X_base.select(pl.col(pl.String))
+```
+
+```{python}
+# Keep numeric columns and fill missing values with the column mean.
+X_numeric = X_base.select(pl.exclude(pl.String)).fill_null(strategy="mean")
+```
+
+```{python}
+# Create one indicator column for each text category.
+X_dummies = X_categorical.to_dummies()
+```
+
+```{python}
+# Join the numeric and one-hot encoded columns side by side.
+df_ml = X_numeric.hstack(X_dummies)
+
+print("Model feature matrix shape:", df_ml.shape)
+df_ml.head()
+```
+
+## 3. Split the data, train a model, and evaluate accuracy
+
+The test set is held back to evaluate how well the model predicts new cases. `stratify=y` preserves the relative proportions of the two income groups in the train and test sets.
+
+```{python}
+from sklearn.model_selection import train_test_split
+
+X = df_ml.to_numpy()
+
+x_train, x_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=76,
+    stratify=y,
+)
+
+print("Training rows:", len(y_train))
+print("Test rows:", len(y_test))
+```
+
+A random forest combines the votes of many decision trees. Fill in the number of trees and fit the model.
+
+```{python}
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=76,
+)
+
+model.fit(x_train, y_train)
+y_pred = model.predict(x_test)
+
+accuracy = accuracy_score(y_test, y_pred)
+print(f"Test accuracy: {accuracy:.3f}")
+print("At least 55% accuracy:", accuracy >= 0.55)
+```
+
+If accuracy is below 55%, make a reasonable change to the model settings and try again. Keep the same split while comparing models and report the final model and its actual accuracy.
+
+### Interpret the predictions
+
+The confusion matrix shows actual groups in rows and predicted groups in columns.
+
+```{python}
+# Good place to look at feature importance
+cm = confusion_matrix(y_test, y_pred, labels=[0, 1])
+
+pl.DataFrame({
+    "actual_income_group": ["Below $50,000", "$50,000 or more"],
+    "predicted_below_50k": cm[:, 0],
+    "predicted_50k_plus": cm[:, 1],
+})
+```
+
+In the client report, describe the variables removed, the one-hot encoding, the target definition, the model, and its test accuracy. Include a table or other excerpt that helps explain the results.

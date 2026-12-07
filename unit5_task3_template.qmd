@@ -1,0 +1,604 @@
+---
+title: "Client Report - Star Wars for Dummies"
+subtitle: "Unit 5 Task 3"
+author: "Talia Olsen"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+    
+---
+
+```{python}
+# Imports
+import polars as pl 
+import numpy as np
+from lets_plot import *
+import polars.selectors as cs
+# additional libraries you need for ML V
+from sklearn import metrics
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.dummy import DummyClassifier
+
+LetsPlot.setup_html(isolated_frame=True)
+
+data_url = "https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv"
+```
+
+<!-- The first 10 rows are not part of the datset we need.
+
+The columns headers are split across two rows. We need to clean and simplify the column headers-->
+
+```{python}
+# Reading and Tidying data into a useable dataframe
+# Read in and tidy up the first row
+a = pl.Series(pl.read_csv(data_url, skip_rows = 10, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+a[2] = "seen_any" #simply overwrite the value at index 2
+
+# Regex to change the column names to be more manageable
+a = (
+  a.str.replace(r".+seen.+", "seen_")
+   .str.replace(r".+rank.+", "rank_")
+   .str.replace(r"(.+favorably.+)", "fav_")
+   .fill_null(strategy = "forward")
+
+   .str.replace("\uFFFD+", "") #this gets rid of the question marks in a diamond characters 
+   .str.strip_chars()
+   .str.to_lowercase()
+   .str.replace_all(" ", "_")
+   .str.replace(r"location(.+)", "location")
+
+)
+# Manually renaming a few columns that can't/don't make sense to be grabbed by regex
+a[3] = "star_wars_fan"
+a[30] = "who_shot_first"
+a[31] = "know_expanded_universe"
+a[32] = "expanded_universe_fan"
+a[33] = "star_trek_fan"
+
+
+# Read in second series of col headers and clean
+
+b = pl.Series(pl.read_csv(data_url, skip_rows = 11, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+b = (
+  b.str.replace(r"Star Wars: (Episode \w+) .+", "${1}")
+   .str.replace("Response", "")
+   .str.replace_all(" ", "_")
+   .fill_null("")
+   .str.strip_chars()
+)
+
+#Now combine the two series
+new_names = (a + b).to_list()
+
+# Read in the data, skipping over the column header rows
+# and use 'new_names' as the column headers
+df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_names )
+```
+
+
+<!-- Rather than a simple write up like we have been doing so far, this project requires a more structured approach. You will need to show you have completed the tasks, but will structure the report in a way that is more like a client report. The report will be structured as follows:
+
+ - Executive Summary: This is a high level overview of the analysis, including the problem statement, the data used, and the main findings. It should be concise and to the point, summarizing the key insights/recommendations without going into too much detail. These are usually bullet points, no graphs. PLEASE EXPLICITLY STATE IN THIS SECTION WHETHER YOU DID THE STRETCH OR NOT! 
+ - Methods: this is a high level overview of the methods used in the analysis. This should include an explanation of data preparation steps, especially how you dealt with each categorical variable and why. Showing the resulting or original distribution of variables may be helpful. Describe how you handled missing values and outliers. How did/might your decisions impact results? Explain any feature engineering steps you took. This is also where you will put the graphs you recreated to show you validated the dataset and that it matches the article.
+ - Results: this is a more in-depth explanation of results. A classification report and feature importance graphs belong here.
+ - Conclusion: this is where you will discuss the implication of the results, including any limitations of the analysis, and recommendations for actions/future work. It may feel repetitive to the executive summary, but it should be more detailed and include any additional insights you gained from the analysis. -->
+
+
+## Executive Summary
+
+- Problem Statement: The goal of this analysis is to see if we can predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey.
+- Data Used: The data used for this analysis is a collection of survey responses to a Star Wars survey, including demographic information and responses to various questions about the Star Wars franchise.
+- Main Findings: There is a correlation, but the model would have to be further refined to be used in production.
+- Stretch Completed: Yes (See Validation of Dataset under Methods for graphs recreated from the article)
+
+
+
+## Methods
+
+This code chunk uses regular expressions to extract first name, last name, and email domain from the provided email. (which is assumed to have been required in a 'first.last@domain.something' format) The first 5 rows are displayed below to show the format of the extracted data.
+```{python}
+# extract first, last and domain from email
+df_named = df.with_columns(
+    pl.col("email")
+      .str.extract(r"^([[:alpha:]]+)[0-9_.]+", group_index=1)
+      .str.strip_chars()
+      .alias("first_name"),
+    #   Group index indicates the set of parenthesis in the redex you're referencing
+    pl.col("email")
+      .str.extract(r"^[[:alpha:]]+[0-9_.]+([[:alpha:]]+)@", group_index=1)
+      .str.strip_chars()
+      .alias("last_name"),
+    pl.col("email")
+      .str.extract(r"@(.+)$", group_index=1)
+      .str.strip_chars()
+      .str.to_lowercase()
+      .alias("email_domain"),
+)
+
+# display first 5 rows of table with new columns
+df_named.select("email", "first_name", "last_name", "email_domain").head(5)
+```
+
+
+This code chunk counts the number of respondents per email domain and creates a bar chart to visualize the distribution. As you can see, the most common email domain among participants is gmail, followed ny myorg and yahoo.
+```{python}
+# Get counts
+domain_counts = (
+    df_named
+      .group_by("email_domain")
+      .agg(pl.len().alias("respondent_count"))
+      .sort("respondent_count", descending=True)
+)
+
+# Uses counts to create a bar chart of number respondents per email domain
+email_count_plot = (
+  ggplot(domain_counts, mapping=aes(x="email_domain", y="respondent_count", color = "email_domain", fill="email_domain"))
+  +geom_bar(stat="identity")
+  +labs(
+    title="Domains Used by Survey Participants",
+    x="Email Domains",
+    y="Times Used",
+    color = "Email Domain",
+    fill = "Email Domain"
+  )
+)
+
+email_count_plot
+```
+
+This code chunk filters the dataset to include only respondents who have seen at least one Star Wars film by checking if any of the episode columns are not null, rather than using the 'seen_any' column, as that column is inconsistent with other responses. The number of respondents who have seen at least one film is printed to the console, and is 835.
+```{python}
+df_seen_any = df_named.filter(
+    # Returns true if any of the included are true
+    pl.any_horizontal(
+        cs.starts_with("seen_Episode_").is_not_null()
+    )
+)
+
+print("Respondents who saw at least one film:", df_seen_any.height)
+```
+
+This code chunk maps education, favorability, income and age responses to numeric values for use in a prediction model. Mapping for education and favorability use a dictionary map, while income and age use regex to extract the lower endpoint of the chosen range. Missing values are flagged and displayed in a new column titled "missing_[value]". The original columns are dropped afterward, and the first 5 rows of the resulting dataframe are displayed below.
+```{python}
+edu_map = {
+    "Less than high school degree": 9,
+    "High school degree": 12,
+    "Some college or Associate degree": 14,
+    "Bachelor degree": 16,
+    "Graduate degree": 19,
+}
+
+fav_map = {
+    "Very favorably": 5,
+    "Somewhat favorably": 4,
+    "Neither favorably nor unfavorably (neutral)": 3,
+    "Unfamiliar (N/A)": 3,
+    "Somewhat unfavorably": 2,
+    "Very unfavorably": 1,
+}
+
+# Save the names of all favorability columns before recoding them.
+fav_cols = [col for col in df_seen_any.columns if col.startswith("fav_")]
+
+# Build one expression for each favorability column.
+fav_numeric_exprs = [
+    pl.col(col)
+      .replace_strict(fav_map)
+      .cast(pl.Int16)
+      .alias(f"{col}_num")
+    for col in fav_cols
+]
+
+df_prep = (
+    df_seen_any
+      .with_columns(
+          # Use the lower endpoint of the age range as the numeric age value.
+          pl.col("age")
+            .str.extract(r"(\d{2})", group_index=1)
+            .cast(pl.Int64)
+            .alias("age_num"),
+
+          # Replace each education label with its chosen ordinal code.
+          pl.col("education")
+            .replace_strict(edu_map)
+            .cast(pl.Int64)
+            .alias("education_num"),
+
+          # Extract the first dollar amount, remove commas, and convert to integer.
+          pl.col("household_income")
+            .str.extract(r"\$([\d,]+)", group_index=1)
+            .str.replace_all(",", "")
+            .cast(pl.Int64)
+            .alias("income_num"),
+
+          # Apply the ordinal favorability map to every favorability column.
+          *fav_numeric_exprs,
+      ).with_columns(
+        pl.col("age_num").is_null().cast(pl.Int8).alias("missing_age"),
+          
+          pl.col("education_num").is_null().cast(pl.Int8).alias("missing_education"),
+
+          pl.col("income_num").is_null().cast(pl.Int8).alias("missing_income"),
+      )
+      # Drop the old categorical fields after their numeric versions exist.
+      .drop(["age", "education", "household_income", *fav_cols])
+)
+
+# Show a small excerpt with demographic and recoded favorability values.
+numeric_fav_cols = [f"{col}_num" for col in fav_cols]
+df_prep.select("age_num", "education_num", "income_num", *numeric_fav_cols).head()
+```
+
+This code chunk creates a new identifying column that indicates whether a respondent has an income of $50,000 or more. It then drops identifying columns and the original income amount, along with some other columns that are not numeric or useful for the prediction model. X_base is the resulting dataframe with only numeric columns, and y is the target variable. 
+```{python}
+# Create Identifying column
+df_model = (
+    df_prep
+      .filter(pl.col("income_num").is_not_null())
+      .with_columns(
+          (pl.col("income_num") >= 50000)
+            .cast(pl.Int8)
+            .alias("income_50k_plus")
+      )
+)
+
+# Drop identifying columns and income amount, along with some other information
+columns_to_drop = [
+    "respondentid",
+    "first_name",
+    "last_name",
+    "email",
+    "income_num",
+    "income_50k_plus",
+]
+
+X_base = df_model.drop(columns_to_drop)
+y = df_model.get_column("income_50k_plus").to_numpy()
+```
+
+The following code chunks prepare the data for use in a prediction model. They select remaining string columns for one-hot encoding, but keep the numeric columns and fills missing values with the previous filled value. Then the data is split 80/20 training/test, stratified by the target variable. The number of rows in each set is printed to the console.
+```{python}
+# Select string columns for one-hot encoding.
+X_categorical = X_base.select(pl.col(pl.String))
+
+# Keep numeric columns and fill missing values with the previous filled value.
+X_numeric = X_base.select(pl.exclude(pl.String)).fill_null(strategy="forward")
+
+# Create one indicator column for each text category.
+X_dummies = X_categorical.to_dummies()
+
+# Join the numeric and one-hot encoded columns side by side.
+df_ml = X_numeric.hstack(X_dummies)
+```
+
+```{python}
+X = df_ml.to_numpy()
+
+x_train, x_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=76,
+    stratify=y,
+)
+
+print("Training rows:", len(y_train))
+print("Test rows:", len(y_test))
+```
+
+## Validation of the dataset is done by recrating test graphs from an article.
+
+Graph 1:
+*AI was used to help get the formatting correct, and find specific small syntax for minute changes to make a match to the article*
+
+We can see that not all of our respondents are familiar with the discourse over who shot first generated by the two versions of the film. It seems like 39% of respondents watched the version where Han shoots first, 24% saw Greedo first, and 37% have no idea that there are two different versions!
+```{python}
+who_shot_df = (
+    df.filter(pl.col("who_shot_first").is_not_null())
+    .group_by("who_shot_first")
+    .agg(pl.len().alias("count"))
+    .with_columns(
+        (pl.col("count") / pl.col("count").sum() * 100)
+        .round(0)
+        .cast(pl.Int64)
+        .alias("percentage")
+    )
+)
+
+
+who_shot = (
+    ggplot(who_shot_df, aes(y="who_shot_first", x="percentage"))
+    + geom_bar(stat="identity", fill="#0096D6", width=0.6)
+    + geom_text(
+        aes(x="percentage", label="percentage"),
+        label_format="{.0f}%",
+        nudge_x=1.5,
+        size=8,
+        color="#444444"
+    )
+    # Orders the y labels
+    + scale_y_discrete(
+    limits=[
+        "I don't understand this question",
+        "Greedo",
+        "Han"
+    ],
+    labels=[
+        "I don't understand\nthis question",
+        "Greedo",
+        "Han"
+    ]
+)
+    + scale_x_continuous(limits=[0, 45], expand=[0, 0])
+    + labs(
+        title="Who Shot First?",
+        subtitle="According to 834 respondents",
+        x="",
+        y=""
+    )
+    + ggsize(1100, 300)
+    + theme(
+        plot_background=element_rect(fill="#F2F2F2", color="#F2F2F2"),
+        panel_background=element_rect(fill="#F2F2F2", color="#F2F2F2"),
+        panel_border=element_blank(),
+        panel_grid=element_blank(),
+        axis_line=element_blank(),
+        axis_ticks=element_blank(),
+        axis_text_x=element_blank(),
+        axis_text_y=element_text(size=14),
+        plot_title=element_text(
+    size=20,
+    face="bold",
+    hjust=0,
+    margin=[0, 0, 0, 40]
+),
+plot_title_position="plot",
+        plot_subtitle=element_text(size=14,
+        margin=[0,0,0,40]),
+        plot_margin=[20, 20, 20, 0]
+    )
+)
+
+who_shot
+```
+
+Graph 2:
+*AI was used to learn about facet grids which allowed the 4 side by side columns of bars, and then was used to fine tune the formatting. (I had it clean up my existing patchy code and comment everything)*
+
+We can see that the most favorable character is Luke Skywalker, followed by Han Solo and Obi Wan Kenobi. The least favourable character is unsurprisingly Jar Jar Binks, the single most hated character in all of Starwars, more so than Emperor Palpatine, the source of all the galaxies sorrows!
+
+```{python}
+
+# Get all favorability columns, unpivot on character name and rating, and filter out nulls
+favorability_df = (
+    df.select(pl.col("^fav_.*$"))
+    .unpivot(variable_name="character", value_name="rating")
+    .filter(pl.col("rating").is_not_null())
+
+    # Combine the ratings into the four categories used in the graph
+    # Check neutral first because its full name also contains "favorably" and "unfavorably"
+    .with_columns(
+        pl.when(pl.col("rating").str.contains("neutral"))
+        .then(pl.lit("Neutral"))
+        .when(pl.col("rating").str.contains("unfavorably"))
+        .then(pl.lit("Unfavorable"))
+        .when(pl.col("rating").str.contains("favorably"))
+        .then(pl.lit("Favorable"))
+        .otherwise(pl.lit("Unfamiliar"))
+        .alias("category"),
+
+        # Fix character names by removing fav_ and replacing underscores with spaces
+        pl.col("character")
+        .str.replace("^fav_", "")
+        .str.replace_all("_", " ")
+    )
+
+    # Group by character and category, and count number of responses for each
+    .group_by(["character", "category"])
+    .agg(pl.len().alias("count"))
+
+    # Calculate percentage of responses for each category on each character
+    # Divide by total responses for that character rather than total responses in the dataset
+    .with_columns(
+        (
+            pl.col("count") /
+            pl.col("count").sum().over("character") * 100
+        )
+        .round(0)
+        .alias("percentage")
+    )
+
+    # Create a numbered category to control the order of the columns in the graph
+    # Favorable, Neutral, Unfavorable, then Unfamiliar
+    .with_columns(
+        pl.when(pl.col("category") == "Favorable").then(pl.lit("1 Favorable"))
+        .when(pl.col("category") == "Neutral").then(pl.lit("2 Neutral"))
+        .when(pl.col("category") == "Unfavorable").then(pl.lit("3 Unfavorable"))
+        .otherwise(pl.lit("4 Unfamiliar"))
+        .alias("category_order")
+    )
+)
+
+# Df specifically just to get the order of the characters for the y axis correct, most favorable to least
+# Sort ascending because Lets-Plot displays the first character at the bottom
+character_order = (
+    favorability_df
+    .filter(pl.col("category") == "Favorable")
+    .sort("percentage", descending=False)
+    .get_column("character")
+    .to_list()
+)
+
+# Create the favorability graph
+favorability_plot = (
+    ggplot(
+        favorability_df,
+        aes(x="percentage", y="character", fill="category")
+    )
+
+    # Create horizontal bars using the percentage of each response
+    + geom_bar(stat="identity", width=0.8)
+
+    # Add percentage labels just to the right of each bar
+    + geom_text(
+        aes(label="percentage"),
+        label_format="{.0f}%",
+        nudge_x=2,
+        hjust=0,
+        size=7
+    )
+
+    # Split the graph into four columns based on the numbered category
+    # The numbers ensure the columns are displayed in the correct order
+    + facet_grid(x="category")
+
+    # Set the same percentage scale for all four columns
+    # Extra space after 100 gives room for percentage labels
+    + scale_x_continuous(limits=[0, 120], expand=[0, 0])
+
+    # Order characters from most favorable at the top to least favorable at the bottom
+    + scale_y_discrete(limits=character_order)
+
+    # Set colors for each rating category
+    + scale_fill_manual(values={
+        "Favorable": "#78A943",
+        "Neutral": "#0096D6",
+        "Unfavorable": "#FF3300",
+        "Unfamiliar": "#999999"
+    })
+
+    # Add title and remove axis labels
+    + labs(
+        title="Star Wars Character Favorability Ratings",
+        x="",
+        y=""
+    )
+
+    # Set graph size
+    + ggsize(1200, 650)
+
+    # Adjust graph styling to match the original
+    + theme(
+        panel_grid=element_blank(),
+        panel_border=element_blank(),
+        axis_line=element_blank(),
+        axis_ticks=element_blank(),
+        axis_text_x=element_blank(),
+        axis_text_y=element_text(size=12),
+        strip_text=element_text(size=13, face="bold"),
+        legend_position="none",
+        plot_title=element_text(size=20, face="bold", hjust=0)
+    )
+)
+
+favorability_plot
+```
+
+
+## Results
+
+The following code chunk trains a Random Forest Classifier on the training data and evaluates its accuracy on the test data. The accuracy score is printed to the console along with whether it meets the threshold of at least 55% accuracy.
+```{python}
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=76,
+)
+
+model.fit(x_train, y_train)
+y_pred = model.predict(x_test)
+
+accuracy = metrics.accuracy_score(y_test, y_pred)
+print(f"Test accuracy: {accuracy:.3f}")
+print("At least 55% accuracy:", accuracy >= 0.55)
+```
+
+The confusion matrix below shows the number of true positives, true negatives, false positives and false negatives for the model's predictions on the test data. As can be seen, the model tends to predict over 50k more than it predicts below, with 108 guesses of 50k+ and only 27 of 50K or below. 
+```{python}
+cm = metrics.confusion_matrix(y_test, y_pred, labels=[0, 1])
+
+cm_df = pl.DataFrame({
+    "actual_income_group": ["Below $50k", "Below $50k",
+                            "$50k+", "$50k+"],
+    "predicted_income_group": ["Below $50k", "$50k+",
+                              "Below $50k", "$50k+"],
+    "count": cm.flatten()
+})
+
+cm_plot = (
+  ggplot(cm_df, mapping=aes(x="predicted_income_group", y="actual_income_group", fill="count"))
+  + geom_tile(color="white", size=1)
+  + geom_text(aes(label="count"), size=12, color="black")
+  + scale_fill_gradient(low="#eff3ff", high="#3182bd")
+  + scale_y_discrete(limits=["$50k+", "Below $50k"])
+  + coord_fixed()
+  + labs(title="Confusion Matrix", x="Predicted Label", y="Actual Label")
+  + theme_minimal()
+  + theme(panel_grid="blank")
+)
+
+cm_plot
+```
+
+This feature importance graph highlights the use of certain features that the ML model relies on the most to make its predictions. We can see the top 10 here, with the most important being age, then education, then whether Anakin Skywalker was their favorite character. I think education makes the most sense to me, as the higher your education the better chances you have to make money. Age also makes sense, as the older you are the more opportunity you've had to build your career. I find it slightly amusing that Anaking Skywalker being your favourite character is the third most important feature, but I suppose it has some correspondence with the time that the prequels were released and ages of respondents, and not necessarily that making more money says something about your personal character.
+```{python}
+feature_importance = (
+    pl.DataFrame({
+        "feature": df_ml.columns,
+        "importance": model.feature_importances_
+    })
+    .sort("importance", descending=True)
+)
+
+top_features = feature_importance.head(10)
+
+
+feature_plot = (
+  ggplot(
+    top_features.sort("importance"),
+    aes(x="importance", y="feature")
+) 
++ geom_bar(stat="identity")
++ labs(
+        title="Most Important Features in the Random Forest Model",
+        x="Importance",
+        y="Feature"
+    )
+ )
+
+feature_plot
+```
+
+The performance metrics below are based on the model we ran above. They show that the overall accuracy is 67%, which is above the threshold, but not necessarily something I would trust in production. The model is definitely biased toward predicting a respondent has an income of 50k or more per year, as all of the scores are higher in the 1 row (which is when the model predicted 50k+). 
+
+The precision score for 50k or more is 0.69, which means that when the model predicts a respondent has an income of 50k or more, it is correct 69% of the time. The recall score is 0.87, which means that the model correctly identifies 87% of respondents who actually have an income of 50k or more. The f1-score is 0.77, which is a balance between precision and recall. Overall, the model performs better at predicting respondents with an income of 50k or more than those with an income below 50k.
+```{python}
+print(metrics.classification_report(y_test, y_pred, zero_division=0))
+```
+
+## Conclusion
+
+The original goal of this analysis was to see if we could predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey. The model I build achieved an accuracy of 67%, which is above the threshold of 55%, so it does appear that there is some sort of correlation between the survey responses and income. However, the model is biased toward predicting a respondent has an income of 50k or more, which is not ideal. I feel that the model could be biased because of the missing data points, as I tended to drop them rather than fill with a mean or minimum. 
+
+If I were to work further with this data, I might try finding if I can eliminate some of the bias by changing the features the model was allowed to use, or by changing the model parameters. I would also try filling null values with a different strategy. I wonder if minimum would create a more accurate result.
+
+Overall the main findings of this analysis are that there is a minor correlation between the survey responses and income, but the model is not accurate or precise enough for production use. Further work would need to be done to reduce the bias and improve overall accuracy.
