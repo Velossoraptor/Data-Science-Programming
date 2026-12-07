@@ -2257,13 +2257,15 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
    
   <ul>
   <li><a href="#executive-summary" id="toc-executive-summary">Executive Summary</a></li>
-  <li><a href="#methods" id="toc-methods">Methods</a></li>
+  <li><a href="#methods" id="toc-methods">Methods</a>
+  <ul>
   <li><a href="#validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article." id="toc-validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article.">Validation of the dataset is done by recrating test graphs from an article.</a></li>
+  </ul></li>
   <li><a href="#results" id="toc-results">Results</a></li>
-  <li><a href="#results-1" id="toc-results-1">Results</a></li>
+  <li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
   </ul>
 </nav>
-<div id="54ae8dfa" class="cell" data-execution_count="1">
+<div id="569240fc" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Imports</span></span>
@@ -2285,7 +2287,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <!-- The first 10 rows are not part of the datset we need.
 
 The columns headers are split across two rows. We need to clean and simplify the column headers-->
-<div id="c5d511a5" class="cell" data-execution_count="2">
+<div id="468b1079" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading and Tidying data into a useable dataframe</span></span>
@@ -2347,15 +2349,14 @@ The columns headers are split across two rows. We need to clean and simplify the
 <ul>
 <li>Problem Statement: The goal of this analysis is to see if we can predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey.</li>
 <li>Data Used: The data used for this analysis is a collection of survey responses to a Star Wars survey, including demographic information and responses to various questions about the Star Wars franchise.</li>
-<li>Main Findings: TO BE FILLED OUT!!!!!!</li>
+<li>Main Findings: There is a correlation, but the model would have to be further refined to be used in production.</li>
+<li>Stretch Completed: Yes (See Validation of Dataset under Methods for graphs recreated from the article)</li>
 </ul>
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<p><em>type your report here, you will likely want multiple code chunks and text intermingled</em></p>
-<p><em>AI use reflection</em> <strong>Link</strong> to the original chat: <strong>The Process</strong> How exactly did you use the tool? <strong>The Impact</strong> How did using AI impact your learning?</p>
 <p>This code chunk uses regular expressions to extract first name, last name, and email domain from the provided email. (which is assumed to have been required in a ‘first.last@domain.something’ format) The first 5 rows are displayed below to show the format of the extracted data.</p>
-<div id="cce52a0e" class="cell" data-execution_count="3">
+<div id="5781fba6" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># extract first, last and domain from email</span></span>
@@ -2440,7 +2441,7 @@ white-space: pre-wrap;
 </div>
 </div>
 <p>This code chunk counts the number of respondents per email domain and creates a bar chart to visualize the distribution. As you can see, the most common email domain among participants is gmail, followed ny myorg and yahoo.</p>
-<div id="906a1e17" class="cell" data-execution_count="4">
+<div id="76174805" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get counts</span></span>
@@ -2476,7 +2477,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="HOTJOd"></div>
+          <div id="ig6G5x"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2501,7 +2502,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("HOTJOd");
+   const containerDiv = document.getElementById("ig6G5x");
    let fig = null;
    
    function renderPlot() {
@@ -2604,7 +2605,7 @@ white-space: pre-wrap;
 </div>
 </div>
 <p>This code chunk filters the dataset to include only respondents who have seen at least one Star Wars film by checking if any of the episode columns are not null, rather than using the ‘seen_any’ column, as that column is inconsistent with other responses. The number of respondents who have seen at least one film is printed to the console, and is 835.</p>
-<div id="c397e097" class="cell" data-execution_count="5">
+<div id="c21a0b30" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df_seen_any <span class="op">=</span> df_named.<span class="bu">filter</span>(</span>
@@ -2621,7 +2622,7 @@ white-space: pre-wrap;
 </div>
 </div>
 <p>This code chunk maps education, favorability, income and age responses to numeric values for use in a prediction model. Mapping for education and favorability use a dictionary map, while income and age use regex to extract the lower endpoint of the chosen range. Missing values are flagged and displayed in a new column titled “missing_[value]”. The original columns are dropped afterward, and the first 5 rows of the resulting dataframe are displayed below.</p>
-<div id="75dc4593" class="cell" data-execution_count="6">
+<div id="0ad1aa83" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>edu_map <span class="op">=</span> {</span>
@@ -2844,7 +2845,7 @@ white-space: pre-wrap;
 </div>
 </div>
 <p>This code chunk creates a new identifying column that indicates whether a respondent has an income of $50,000 or more. It then drops identifying columns and the original income amount, along with some other columns that are not numeric or useful for the prediction model. X_base is the resulting dataframe with only numeric columns, and y is the target variable.</p>
-<div id="162de78b" class="cell" data-execution_count="7">
+<div id="1d65c419" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create Identifying column</span></span>
@@ -2872,120 +2873,82 @@ white-space: pre-wrap;
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df_model.get_column(<span class="st">&quot;income_50k_plus&quot;</span>).to_numpy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The following code chunks prepare the data for use in a prediction model. They select remaining string columns for one-hot encoding, but keep the numeric columns and fills missing values with the previous filled value. Then the data is split 80/20 training/test, stratified by the target variable. The number of rows in each set is printed to the console.</p>
-<div id="46b5b0ed" class="cell" data-execution_count="8">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select string columns for one-hot encoding.</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>X_categorical <span class="op">=</span> X_base.select(pl.col(pl.String))</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep numeric columns and fill missing values with the previous filled value.</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>X_numeric <span class="op">=</span> X_base.select(pl.exclude(pl.String)).fill_null(strategy<span class="op">=</span><span class="st">&quot;forward&quot;</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Create one indicator column for each text category.</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>X_dummies <span class="op">=</span> X_categorical.to_dummies()</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Join the numeric and one-hot encoded columns side by side.</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>df_ml <span class="op">=</span> X_numeric.hstack(X_dummies)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<div id="d44a944f" class="cell" data-execution_count="9">
-<details class="code-fold">
-<summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_ml.to_numpy()</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>x_train, x_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    X,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    y,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    test_size<span class="op">=</span><span class="fl">0.20</span>,</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    random_state<span class="op">=</span><span class="dv">76</span>,</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    stratify<span class="op">=</span>y,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training rows:&quot;</span>, <span class="bu">len</span>(y_train))</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Test rows:&quot;</span>, <span class="bu">len</span>(y_test))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Training rows: 539
-Test rows: 135</code></pre>
-</div>
-</div>
-</section>
-<section id="validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article." class="level2">
-<h2 class="anchored" data-anchor-id="validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article.">Validation of the dataset is done by recrating test graphs from an article.</h2>
+<section id="validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article." class="level3">
+<h3 class="anchored" data-anchor-id="validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article.">Validation of the dataset is done by recrating test graphs from an article.</h3>
 <p>Graph 1: <em>AI was used to help get the formatting correct, and find specific small syntax for minute changes to make a match to the article</em></p>
-<div id="16f51598" class="cell" data-execution_count="10">
+<p>We can see that not all of our respondents are familiar with the discourse over who shot first generated by the two versions of the film. It seems like 39% of respondents watched the version where Han shoots first, 24% saw Greedo first, and 37% have no idea that there are two different versions!</p>
+<div id="63b38768" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>who_shot_df <span class="op">=</span> (</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    df.<span class="bu">filter</span>(pl.col(<span class="st">&quot;who_shot_first&quot;</span>).is_not_null())</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    .group_by(<span class="st">&quot;who_shot_first&quot;</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    .agg(pl.<span class="bu">len</span>().alias(<span class="st">&quot;count&quot;</span>))</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">&quot;count&quot;</span>) <span class="op">/</span> pl.col(<span class="st">&quot;count&quot;</span>).<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">round</span>(<span class="dv">0</span>)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        .cast(pl.Int64)</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;percentage&quot;</span>)</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>who_shot <span class="op">=</span> (</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    ggplot(who_shot_df, aes(y<span class="op">=</span><span class="st">&quot;who_shot_first&quot;</span>, x<span class="op">=</span><span class="st">&quot;percentage&quot;</span>))</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_bar(stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>, fill<span class="op">=</span><span class="st">&quot;#0096D6&quot;</span>, width<span class="op">=</span><span class="fl">0.6</span>)</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_text(</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>        aes(x<span class="op">=</span><span class="st">&quot;percentage&quot;</span>, label<span class="op">=</span><span class="st">&quot;percentage&quot;</span>),</span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>        label_format<span class="op">=</span><span class="st">&quot;{.0f}%&quot;</span>,</span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>        nudge_x<span class="op">=</span><span class="fl">1.5</span>,</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>        size<span class="op">=</span><span class="dv">8</span>,</span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">&quot;#444444&quot;</span></span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Orders the y labels</span></span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_y_discrete(</span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    limits<span class="op">=</span>[</span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;I don&#39;t understand this question&quot;</span>,</span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Greedo&quot;</span>,</span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Han&quot;</span></span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    ],</span>
-<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>[</span>
-<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;I don&#39;t understand</span><span class="ch">\n</span><span class="st">this question&quot;</span>,</span>
-<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Greedo&quot;</span>,</span>
-<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Han&quot;</span></span>
-<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    ]</span>
-<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_x_continuous(limits<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">45</span>], expand<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>])</span>
-<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> labs(</span>
-<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span><span class="st">&quot;Who Shot First?&quot;</span>,</span>
-<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>        subtitle<span class="op">=</span><span class="st">&quot;According to 834 respondents&quot;</span>,</span>
-<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>        x<span class="op">=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>        y<span class="op">=</span><span class="st">&quot;&quot;</span></span>
-<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> ggsize(<span class="dv">1100</span>, <span class="dv">300</span>)</span>
-<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> theme(</span>
-<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>        plot_background<span class="op">=</span>element_rect(fill<span class="op">=</span><span class="st">&quot;#F2F2F2&quot;</span>, color<span class="op">=</span><span class="st">&quot;#F2F2F2&quot;</span>),</span>
-<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>        panel_background<span class="op">=</span>element_rect(fill<span class="op">=</span><span class="st">&quot;#F2F2F2&quot;</span>, color<span class="op">=</span><span class="st">&quot;#F2F2F2&quot;</span>),</span>
-<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>        panel_border<span class="op">=</span>element_blank(),</span>
-<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a>        panel_grid<span class="op">=</span>element_blank(),</span>
-<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a>        axis_line<span class="op">=</span>element_blank(),</span>
-<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a>        axis_ticks<span class="op">=</span>element_blank(),</span>
-<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a>        axis_text_x<span class="op">=</span>element_blank(),</span>
-<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a>        axis_text_y<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">14</span>),</span>
-<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a>        plot_title<span class="op">=</span>element_text(</span>
-<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a>    size<span class="op">=</span><span class="dv">20</span>,</span>
-<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a>    face<span class="op">=</span><span class="st">&quot;bold&quot;</span>,</span>
-<span id="cb12-57"><a href="#cb12-57" aria-hidden="true" tabindex="-1"></a>    hjust<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a>    margin<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">40</span>]</span>
-<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a>),</span>
-<span id="cb12-60"><a href="#cb12-60" aria-hidden="true" tabindex="-1"></a>plot_title_position<span class="op">=</span><span class="st">&quot;plot&quot;</span>,</span>
-<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a>        plot_subtitle<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">14</span>,</span>
-<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a>        margin<span class="op">=</span>[<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">40</span>]),</span>
-<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a>        plot_margin<span class="op">=</span>[<span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">0</span>]</span>
-<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a>who_shot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>who_shot_df <span class="op">=</span> (</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    df.<span class="bu">filter</span>(pl.col(<span class="st">&quot;who_shot_first&quot;</span>).is_not_null())</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    .group_by(<span class="st">&quot;who_shot_first&quot;</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    .agg(pl.<span class="bu">len</span>().alias(<span class="st">&quot;count&quot;</span>))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">&quot;count&quot;</span>) <span class="op">/</span> pl.col(<span class="st">&quot;count&quot;</span>).<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">round</span>(<span class="dv">0</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        .cast(pl.Int64)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;percentage&quot;</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>who_shot <span class="op">=</span> (</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    ggplot(who_shot_df, aes(y<span class="op">=</span><span class="st">&quot;who_shot_first&quot;</span>, x<span class="op">=</span><span class="st">&quot;percentage&quot;</span>))</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_bar(stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>, fill<span class="op">=</span><span class="st">&quot;#0096D6&quot;</span>, width<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_text(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>        aes(x<span class="op">=</span><span class="st">&quot;percentage&quot;</span>, label<span class="op">=</span><span class="st">&quot;percentage&quot;</span>),</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>        label_format<span class="op">=</span><span class="st">&quot;{.0f}%&quot;</span>,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>        nudge_x<span class="op">=</span><span class="fl">1.5</span>,</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>        size<span class="op">=</span><span class="dv">8</span>,</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">&quot;#444444&quot;</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Orders the y labels</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_y_discrete(</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    limits<span class="op">=</span>[</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;I don&#39;t understand this question&quot;</span>,</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Greedo&quot;</span>,</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Han&quot;</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>[</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;I don&#39;t understand</span><span class="ch">\n</span><span class="st">this question&quot;</span>,</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Greedo&quot;</span>,</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Han&quot;</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_x_continuous(limits<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">45</span>], expand<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>])</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> labs(</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span><span class="st">&quot;Who Shot First?&quot;</span>,</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>        subtitle<span class="op">=</span><span class="st">&quot;According to 834 respondents&quot;</span>,</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>        x<span class="op">=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>        y<span class="op">=</span><span class="st">&quot;&quot;</span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> ggsize(<span class="dv">1100</span>, <span class="dv">300</span>)</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> theme(</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>        plot_background<span class="op">=</span>element_rect(fill<span class="op">=</span><span class="st">&quot;#F2F2F2&quot;</span>, color<span class="op">=</span><span class="st">&quot;#F2F2F2&quot;</span>),</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>        panel_background<span class="op">=</span>element_rect(fill<span class="op">=</span><span class="st">&quot;#F2F2F2&quot;</span>, color<span class="op">=</span><span class="st">&quot;#F2F2F2&quot;</span>),</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>        panel_border<span class="op">=</span>element_blank(),</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>        panel_grid<span class="op">=</span>element_blank(),</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>        axis_line<span class="op">=</span>element_blank(),</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>        axis_ticks<span class="op">=</span>element_blank(),</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>        axis_text_x<span class="op">=</span>element_blank(),</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>        axis_text_y<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">14</span>),</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>        plot_title<span class="op">=</span>element_text(</span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>    size<span class="op">=</span><span class="dv">20</span>,</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>    face<span class="op">=</span><span class="st">&quot;bold&quot;</span>,</span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>    hjust<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>    margin<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">40</span>]</span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>),</span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>plot_title_position<span class="op">=</span><span class="st">&quot;plot&quot;</span>,</span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>        plot_subtitle<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">14</span>,</span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>        margin<span class="op">=</span>[<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">40</span>]),</span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>        plot_margin<span class="op">=</span>[<span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">0</span>]</span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>who_shot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="8">
 
    
        <meta charset="UTF-8">
@@ -2995,7 +2958,7 @@ Test rows: 135</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="MzkIZs"></div>
+          <div id="7uA1D6"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3020,15 +2983,15 @@ Test rows: 135</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("MzkIZs");
+   const containerDiv = document.getElementById("7uA1D6");
    let fig = null;
    
    function renderPlot() {
        if (fig === null) {
            const plotSpec = {
 "data":{
-"who_shot_first":["Greedo","Han","I don't understand this question"],
-"percentage":[24.0,39.0,37.0]
+"who_shot_first":["I don't understand this question","Greedo","Han"],
+"percentage":[37.0,24.0,39.0]
 },
 "mapping":{
 "x":"percentage",
@@ -3195,134 +3158,135 @@ Test rows: 135</code></pre>
 </div>
 </div>
 <p>Graph 2: <em>AI was used to learn about facet grids which allowed the 4 side by side columns of bars, and then was used to fine tune the formatting. (I had it clean up my existing patchy code and comment everything)</em></p>
-<div id="dc97b3e3" class="cell" data-execution_count="11">
+<p>We can see that the most favorable character is Luke Skywalker, followed by Han Solo and Obi Wan Kenobi. The least favourable character is unsurprisingly Jar Jar Binks, the single most hated character in all of Starwars, more so than Emperor Palpatine, the source of all the galaxies sorrows!</p>
+<div id="0afc8c22" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get all favorability columns, unpivot on character name and rating, and filter out nulls</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>favorability_df <span class="op">=</span> (</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    df.select(pl.col(<span class="st">&quot;^fav_.*$&quot;</span>))</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    .unpivot(variable_name<span class="op">=</span><span class="st">&quot;character&quot;</span>, value_name<span class="op">=</span><span class="st">&quot;rating&quot;</span>)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">filter</span>(pl.col(<span class="st">&quot;rating&quot;</span>).is_not_null())</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Combine the ratings into the four categories used in the graph</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Check neutral first because its full name also contains &quot;favorably&quot; and &quot;unfavorably&quot;</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        pl.when(pl.col(<span class="st">&quot;rating&quot;</span>).<span class="bu">str</span>.contains(<span class="st">&quot;neutral&quot;</span>))</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;Neutral&quot;</span>))</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;rating&quot;</span>).<span class="bu">str</span>.contains(<span class="st">&quot;unfavorably&quot;</span>))</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;Unfavorable&quot;</span>))</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;rating&quot;</span>).<span class="bu">str</span>.contains(<span class="st">&quot;favorably&quot;</span>))</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;Favorable&quot;</span>))</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>        .otherwise(pl.lit(<span class="st">&quot;Unfamiliar&quot;</span>))</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;category&quot;</span>),</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Fix character names by removing fav_ and replacing underscores with spaces</span></span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>        pl.col(<span class="st">&quot;character&quot;</span>)</span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">str</span>.replace(<span class="st">&quot;^fav_&quot;</span>, <span class="st">&quot;&quot;</span>)</span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">str</span>.replace_all(<span class="st">&quot;_&quot;</span>, <span class="st">&quot; &quot;</span>)</span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Group by character and category, and count number of responses for each</span></span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    .group_by([<span class="st">&quot;character&quot;</span>, <span class="st">&quot;category&quot;</span>])</span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    .agg(pl.<span class="bu">len</span>().alias(<span class="st">&quot;count&quot;</span>))</span>
-<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate percentage of responses for each category on each character</span></span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Divide by total responses for that character rather than total responses in the dataset</span></span>
-<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
-<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>        (</span>
-<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>            pl.col(<span class="st">&quot;count&quot;</span>) <span class="op">/</span></span>
-<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>            pl.col(<span class="st">&quot;count&quot;</span>).<span class="bu">sum</span>().over(<span class="st">&quot;character&quot;</span>) <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">round</span>(<span class="dv">0</span>)</span>
-<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;percentage&quot;</span>)</span>
-<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create a numbered category to control the order of the columns in the graph</span></span>
-<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Favorable, Neutral, Unfavorable, then Unfamiliar</span></span>
-<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
-<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>        pl.when(pl.col(<span class="st">&quot;category&quot;</span>) <span class="op">==</span> <span class="st">&quot;Favorable&quot;</span>).then(pl.lit(<span class="st">&quot;1 Favorable&quot;</span>))</span>
-<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;category&quot;</span>) <span class="op">==</span> <span class="st">&quot;Neutral&quot;</span>).then(pl.lit(<span class="st">&quot;2 Neutral&quot;</span>))</span>
-<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;category&quot;</span>) <span class="op">==</span> <span class="st">&quot;Unfavorable&quot;</span>).then(pl.lit(<span class="st">&quot;3 Unfavorable&quot;</span>))</span>
-<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a>        .otherwise(pl.lit(<span class="st">&quot;4 Unfamiliar&quot;</span>))</span>
-<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;category_order&quot;</span>)</span>
-<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a><span class="co"># Df specifically just to get the order of the characters for the y axis correct, most favorable to least</span></span>
-<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a><span class="co"># Sort ascending because Lets-Plot displays the first character at the bottom</span></span>
-<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a>character_order <span class="op">=</span> (</span>
-<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a>    favorability_df</span>
-<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">filter</span>(pl.col(<span class="st">&quot;category&quot;</span>) <span class="op">==</span> <span class="st">&quot;Favorable&quot;</span>)</span>
-<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a>    .sort(<span class="st">&quot;percentage&quot;</span>, descending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a>    .get_column(<span class="st">&quot;character&quot;</span>)</span>
-<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a>    .to_list()</span>
-<span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the favorability graph</span></span>
-<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a>favorability_plot <span class="op">=</span> (</span>
-<span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a>    ggplot(</span>
-<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a>        favorability_df,</span>
-<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a>        aes(x<span class="op">=</span><span class="st">&quot;percentage&quot;</span>, y<span class="op">=</span><span class="st">&quot;character&quot;</span>, fill<span class="op">=</span><span class="st">&quot;category&quot;</span>)</span>
-<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create horizontal bars using the percentage of each response</span></span>
-<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_bar(stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>, width<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add percentage labels just to the right of each bar</span></span>
-<span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_text(</span>
-<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a>        aes(label<span class="op">=</span><span class="st">&quot;percentage&quot;</span>),</span>
-<span id="cb13-74"><a href="#cb13-74" aria-hidden="true" tabindex="-1"></a>        label_format<span class="op">=</span><span class="st">&quot;{.0f}%&quot;</span>,</span>
-<span id="cb13-75"><a href="#cb13-75" aria-hidden="true" tabindex="-1"></a>        nudge_x<span class="op">=</span><span class="dv">2</span>,</span>
-<span id="cb13-76"><a href="#cb13-76" aria-hidden="true" tabindex="-1"></a>        hjust<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb13-77"><a href="#cb13-77" aria-hidden="true" tabindex="-1"></a>        size<span class="op">=</span><span class="dv">7</span></span>
-<span id="cb13-78"><a href="#cb13-78" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb13-79"><a href="#cb13-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-80"><a href="#cb13-80" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Split the graph into four columns based on the numbered category</span></span>
-<span id="cb13-81"><a href="#cb13-81" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The numbers ensure the columns are displayed in the correct order</span></span>
-<span id="cb13-82"><a href="#cb13-82" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> facet_grid(x<span class="op">=</span><span class="st">&quot;category&quot;</span>)</span>
-<span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-84"><a href="#cb13-84" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set the same percentage scale for all four columns</span></span>
-<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Extra space after 100 gives room for percentage labels</span></span>
-<span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_x_continuous(limits<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">120</span>], expand<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>])</span>
-<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Order characters from most favorable at the top to least favorable at the bottom</span></span>
-<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_y_discrete(limits<span class="op">=</span>character_order)</span>
-<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set colors for each rating category</span></span>
-<span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_fill_manual(values<span class="op">=</span>{</span>
-<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Favorable&quot;</span>: <span class="st">&quot;#78A943&quot;</span>,</span>
-<span id="cb13-94"><a href="#cb13-94" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Neutral&quot;</span>: <span class="st">&quot;#0096D6&quot;</span>,</span>
-<span id="cb13-95"><a href="#cb13-95" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Unfavorable&quot;</span>: <span class="st">&quot;#FF3300&quot;</span>,</span>
-<span id="cb13-96"><a href="#cb13-96" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Unfamiliar&quot;</span>: <span class="st">&quot;#999999&quot;</span></span>
-<span id="cb13-97"><a href="#cb13-97" aria-hidden="true" tabindex="-1"></a>    })</span>
-<span id="cb13-98"><a href="#cb13-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-99"><a href="#cb13-99" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add title and remove axis labels</span></span>
-<span id="cb13-100"><a href="#cb13-100" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> labs(</span>
-<span id="cb13-101"><a href="#cb13-101" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span><span class="st">&quot;Star Wars Character Favorability Ratings&quot;</span>,</span>
-<span id="cb13-102"><a href="#cb13-102" aria-hidden="true" tabindex="-1"></a>        x<span class="op">=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb13-103"><a href="#cb13-103" aria-hidden="true" tabindex="-1"></a>        y<span class="op">=</span><span class="st">&quot;&quot;</span></span>
-<span id="cb13-104"><a href="#cb13-104" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb13-105"><a href="#cb13-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-106"><a href="#cb13-106" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set graph size</span></span>
-<span id="cb13-107"><a href="#cb13-107" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> ggsize(<span class="dv">1200</span>, <span class="dv">650</span>)</span>
-<span id="cb13-108"><a href="#cb13-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-109"><a href="#cb13-109" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Adjust graph styling to match the original</span></span>
-<span id="cb13-110"><a href="#cb13-110" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> theme(</span>
-<span id="cb13-111"><a href="#cb13-111" aria-hidden="true" tabindex="-1"></a>        panel_grid<span class="op">=</span>element_blank(),</span>
-<span id="cb13-112"><a href="#cb13-112" aria-hidden="true" tabindex="-1"></a>        panel_border<span class="op">=</span>element_blank(),</span>
-<span id="cb13-113"><a href="#cb13-113" aria-hidden="true" tabindex="-1"></a>        axis_line<span class="op">=</span>element_blank(),</span>
-<span id="cb13-114"><a href="#cb13-114" aria-hidden="true" tabindex="-1"></a>        axis_ticks<span class="op">=</span>element_blank(),</span>
-<span id="cb13-115"><a href="#cb13-115" aria-hidden="true" tabindex="-1"></a>        axis_text_x<span class="op">=</span>element_blank(),</span>
-<span id="cb13-116"><a href="#cb13-116" aria-hidden="true" tabindex="-1"></a>        axis_text_y<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">12</span>),</span>
-<span id="cb13-117"><a href="#cb13-117" aria-hidden="true" tabindex="-1"></a>        strip_text<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">13</span>, face<span class="op">=</span><span class="st">&quot;bold&quot;</span>),</span>
-<span id="cb13-118"><a href="#cb13-118" aria-hidden="true" tabindex="-1"></a>        legend_position<span class="op">=</span><span class="st">&quot;none&quot;</span>,</span>
-<span id="cb13-119"><a href="#cb13-119" aria-hidden="true" tabindex="-1"></a>        plot_title<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">20</span>, face<span class="op">=</span><span class="st">&quot;bold&quot;</span>, hjust<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb13-120"><a href="#cb13-120" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb13-121"><a href="#cb13-121" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-122"><a href="#cb13-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-123"><a href="#cb13-123" aria-hidden="true" tabindex="-1"></a>favorability_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get all favorability columns, unpivot on character name and rating, and filter out nulls</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>favorability_df <span class="op">=</span> (</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    df.select(pl.col(<span class="st">&quot;^fav_.*$&quot;</span>))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    .unpivot(variable_name<span class="op">=</span><span class="st">&quot;character&quot;</span>, value_name<span class="op">=</span><span class="st">&quot;rating&quot;</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">filter</span>(pl.col(<span class="st">&quot;rating&quot;</span>).is_not_null())</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Combine the ratings into the four categories used in the graph</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Check neutral first because its full name also contains &quot;favorably&quot; and &quot;unfavorably&quot;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        pl.when(pl.col(<span class="st">&quot;rating&quot;</span>).<span class="bu">str</span>.contains(<span class="st">&quot;neutral&quot;</span>))</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;Neutral&quot;</span>))</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;rating&quot;</span>).<span class="bu">str</span>.contains(<span class="st">&quot;unfavorably&quot;</span>))</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;Unfavorable&quot;</span>))</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;rating&quot;</span>).<span class="bu">str</span>.contains(<span class="st">&quot;favorably&quot;</span>))</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;Favorable&quot;</span>))</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        .otherwise(pl.lit(<span class="st">&quot;Unfamiliar&quot;</span>))</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;category&quot;</span>),</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Fix character names by removing fav_ and replacing underscores with spaces</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>        pl.col(<span class="st">&quot;character&quot;</span>)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">str</span>.replace(<span class="st">&quot;^fav_&quot;</span>, <span class="st">&quot;&quot;</span>)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">str</span>.replace_all(<span class="st">&quot;_&quot;</span>, <span class="st">&quot; &quot;</span>)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Group by character and category, and count number of responses for each</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    .group_by([<span class="st">&quot;character&quot;</span>, <span class="st">&quot;category&quot;</span>])</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    .agg(pl.<span class="bu">len</span>().alias(<span class="st">&quot;count&quot;</span>))</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate percentage of responses for each category on each character</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Divide by total responses for that character rather than total responses in the dataset</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>        (</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>            pl.col(<span class="st">&quot;count&quot;</span>) <span class="op">/</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>            pl.col(<span class="st">&quot;count&quot;</span>).<span class="bu">sum</span>().over(<span class="st">&quot;character&quot;</span>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">round</span>(<span class="dv">0</span>)</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;percentage&quot;</span>)</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create a numbered category to control the order of the columns in the graph</span></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Favorable, Neutral, Unfavorable, then Unfamiliar</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>        pl.when(pl.col(<span class="st">&quot;category&quot;</span>) <span class="op">==</span> <span class="st">&quot;Favorable&quot;</span>).then(pl.lit(<span class="st">&quot;1 Favorable&quot;</span>))</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;category&quot;</span>) <span class="op">==</span> <span class="st">&quot;Neutral&quot;</span>).then(pl.lit(<span class="st">&quot;2 Neutral&quot;</span>))</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;category&quot;</span>) <span class="op">==</span> <span class="st">&quot;Unfavorable&quot;</span>).then(pl.lit(<span class="st">&quot;3 Unfavorable&quot;</span>))</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>        .otherwise(pl.lit(<span class="st">&quot;4 Unfamiliar&quot;</span>))</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;category_order&quot;</span>)</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a><span class="co"># Df specifically just to get the order of the characters for the y axis correct, most favorable to least</span></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a><span class="co"># Sort ascending because Lets-Plot displays the first character at the bottom</span></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>character_order <span class="op">=</span> (</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>    favorability_df</span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">filter</span>(pl.col(<span class="st">&quot;category&quot;</span>) <span class="op">==</span> <span class="st">&quot;Favorable&quot;</span>)</span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>    .sort(<span class="st">&quot;percentage&quot;</span>, descending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>    .get_column(<span class="st">&quot;character&quot;</span>)</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>    .to_list()</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the favorability graph</span></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a>favorability_plot <span class="op">=</span> (</span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>    ggplot(</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>        favorability_df,</span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>        aes(x<span class="op">=</span><span class="st">&quot;percentage&quot;</span>, y<span class="op">=</span><span class="st">&quot;character&quot;</span>, fill<span class="op">=</span><span class="st">&quot;category&quot;</span>)</span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create horizontal bars using the percentage of each response</span></span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_bar(stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>, width<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add percentage labels just to the right of each bar</span></span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_text(</span>
+<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a>        aes(label<span class="op">=</span><span class="st">&quot;percentage&quot;</span>),</span>
+<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a>        label_format<span class="op">=</span><span class="st">&quot;{.0f}%&quot;</span>,</span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>        nudge_x<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a>        hjust<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>        size<span class="op">=</span><span class="dv">7</span></span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Split the graph into four columns based on the numbered category</span></span>
+<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The numbers ensure the columns are displayed in the correct order</span></span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> facet_grid(x<span class="op">=</span><span class="st">&quot;category&quot;</span>)</span>
+<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set the same percentage scale for all four columns</span></span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Extra space after 100 gives room for percentage labels</span></span>
+<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_x_continuous(limits<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">120</span>], expand<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>])</span>
+<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Order characters from most favorable at the top to least favorable at the bottom</span></span>
+<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_y_discrete(limits<span class="op">=</span>character_order)</span>
+<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set colors for each rating category</span></span>
+<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_fill_manual(values<span class="op">=</span>{</span>
+<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Favorable&quot;</span>: <span class="st">&quot;#78A943&quot;</span>,</span>
+<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Neutral&quot;</span>: <span class="st">&quot;#0096D6&quot;</span>,</span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Unfavorable&quot;</span>: <span class="st">&quot;#FF3300&quot;</span>,</span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Unfamiliar&quot;</span>: <span class="st">&quot;#999999&quot;</span></span>
+<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb10-98"><a href="#cb10-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-99"><a href="#cb10-99" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add title and remove axis labels</span></span>
+<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> labs(</span>
+<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span><span class="st">&quot;Star Wars Character Favorability Ratings&quot;</span>,</span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a>        x<span class="op">=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a>        y<span class="op">=</span><span class="st">&quot;&quot;</span></span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set graph size</span></span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> ggsize(<span class="dv">1200</span>, <span class="dv">650</span>)</span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Adjust graph styling to match the original</span></span>
+<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> theme(</span>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a>        panel_grid<span class="op">=</span>element_blank(),</span>
+<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a>        panel_border<span class="op">=</span>element_blank(),</span>
+<span id="cb10-113"><a href="#cb10-113" aria-hidden="true" tabindex="-1"></a>        axis_line<span class="op">=</span>element_blank(),</span>
+<span id="cb10-114"><a href="#cb10-114" aria-hidden="true" tabindex="-1"></a>        axis_ticks<span class="op">=</span>element_blank(),</span>
+<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a>        axis_text_x<span class="op">=</span>element_blank(),</span>
+<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a>        axis_text_y<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">12</span>),</span>
+<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a>        strip_text<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">13</span>, face<span class="op">=</span><span class="st">&quot;bold&quot;</span>),</span>
+<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a>        legend_position<span class="op">=</span><span class="st">&quot;none&quot;</span>,</span>
+<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a>        plot_title<span class="op">=</span>element_text(size<span class="op">=</span><span class="dv">20</span>, face<span class="op">=</span><span class="st">&quot;bold&quot;</span>, hjust<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a>favorability_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="11">
+<div class="cell-output cell-output-display" data-execution_count="9">
 
    
        <meta charset="UTF-8">
@@ -3332,7 +3296,7 @@ Test rows: 135</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="DmBQCX"></div>
+          <div id="u7ykjb"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3357,16 +3321,16 @@ Test rows: 135</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("DmBQCX");
+   const containerDiv = document.getElementById("u7ykjb");
    let fig = null;
    
    function renderPlot() {
        if (fig === null) {
            const plotSpec = {
 "data":{
-"character":["Darth Vader","Boba Fett","Padme Amidala","Yoda","C-3P0","R2 D2","Jar Jar Binks","Han Solo","Han Solo","Darth Vader","Boba Fett","Boba Fett","Padme Amidala","Princess Leia Organa","Princess Leia Organa","Emperor Palpatine","Jar Jar Binks","Han Solo","Luke Skywalker","Padme Amidala","Princess Leia Organa","Princess Leia Organa","C-3P0","C-3P0","Obi Wan Kenobi","Emperor Palpatine","Emperor Palpatine","Luke Skywalker","Luke Skywalker","Padme Amidala","Anakin Skywalker","Anakin Skywalker","C-3P0","Obi Wan Kenobi","Emperor Palpatine","Lando Calrissian","Yoda","Anakin Skywalker","Obi Wan Kenobi","Jar Jar Binks","Luke Skywalker","Lando Calrissian","Yoda","R2 D2","R2 D2","Darth Vader","Darth Vader","Lando Calrissian","Boba Fett","Anakin Skywalker","Han Solo","Lando Calrissian","Yoda","R2 D2","Obi Wan Kenobi","Jar Jar Binks"],
-"category":["Neutral","Neutral","Unfamiliar","Unfamiliar","Neutral","Unfamiliar","Neutral","Favorable","Unfavorable","Favorable","Unfavorable","Favorable","Favorable","Favorable","Unfavorable","Neutral","Favorable","Neutral","Favorable","Neutral","Neutral","Unfamiliar","Unfamiliar","Unfavorable","Unfavorable","Favorable","Unfamiliar","Neutral","Unfamiliar","Unfavorable","Neutral","Unfamiliar","Favorable","Unfamiliar","Unfavorable","Favorable","Favorable","Unfavorable","Favorable","Unfavorable","Unfavorable","Unfamiliar","Neutral","Favorable","Neutral","Unfamiliar","Unfavorable","Neutral","Unfamiliar","Favorable","Unfamiliar","Unfavorable","Unfavorable","Unfavorable","Neutral","Unfamiliar"],
-"percentage":[10.0,31.0,20.0,1.0,10.0,1.0,20.0,92.0,1.0,58.0,17.0,36.0,43.0,91.0,2.0,26.0,29.0,5.0,93.0,25.0,6.0,1.0,2.0,4.0,2.0,31.0,19.0,5.0,1.0,11.0,16.0,6.0,85.0,2.0,24.0,45.0,91.0,15.0,91.0,37.0,2.0,18.0,6.0,90.0,7.0,1.0,30.0,29.0,16.0,62.0,2.0,9.0,2.0,2.0,5.0,13.0]
+"character":["Han Solo","R2 D2","Jar Jar Binks","Jar Jar Binks","Obi Wan Kenobi","Emperor Palpatine","Lando Calrissian","Boba Fett","Boba Fett","C-3P0","Han Solo","Luke Skywalker","Luke Skywalker","Princess Leia Organa","Obi Wan Kenobi","Emperor Palpatine","C-3P0","Princess Leia Organa","Anakin Skywalker","R2 D2","Obi Wan Kenobi","Emperor Palpatine","Darth Vader","Lando Calrissian","Lando Calrissian","Lando Calrissian","C-3P0","C-3P0","Yoda","Luke Skywalker","Padme Amidala","Padme Amidala","Emperor Palpatine","R2 D2","Obi Wan Kenobi","Yoda","Han Solo","Luke Skywalker","Anakin Skywalker","Padme Amidala","Darth Vader","Boba Fett","Yoda","Anakin Skywalker","Anakin Skywalker","R2 D2","Padme Amidala","Darth Vader","Boba Fett","Han Solo","Princess Leia Organa","Princess Leia Organa","Jar Jar Binks","Jar Jar Binks","Darth Vader","Yoda"],
+"category":["Favorable","Favorable","Favorable","Unfavorable","Favorable","Unfamiliar","Favorable","Unfavorable","Neutral","Unfavorable","Neutral","Favorable","Unfamiliar","Unfavorable","Neutral","Favorable","Neutral","Neutral","Neutral","Neutral","Unfavorable","Neutral","Unfavorable","Unfamiliar","Neutral","Unfavorable","Favorable","Unfamiliar","Unfamiliar","Unfavorable","Favorable","Unfamiliar","Unfavorable","Unfamiliar","Unfamiliar","Unfavorable","Unfavorable","Neutral","Favorable","Neutral","Unfamiliar","Favorable","Favorable","Unfavorable","Unfamiliar","Unfavorable","Unfavorable","Favorable","Unfamiliar","Unfamiliar","Favorable","Unfamiliar","Unfamiliar","Neutral","Neutral","Neutral"],
+"percentage":[92.0,90.0,29.0,37.0,91.0,19.0,45.0,17.0,31.0,4.0,5.0,93.0,1.0,2.0,5.0,31.0,10.0,6.0,16.0,7.0,2.0,26.0,30.0,18.0,29.0,9.0,85.0,2.0,1.0,2.0,43.0,20.0,24.0,1.0,2.0,2.0,1.0,5.0,62.0,25.0,1.0,36.0,91.0,15.0,6.0,2.0,11.0,58.0,16.0,2.0,91.0,1.0,13.0,20.0,10.0,6.0]
 },
 "mapping":{
 "x":"percentage",
@@ -3452,7 +3416,7 @@ Test rows: 135</code></pre>
 "expand":[0.0,0.0]
 },{
 "aesthetic":"y",
-"limits":["Jar Jar Binks","Emperor Palpatine","Boba Fett","Padme Amidala","Lando Calrissian","Darth Vader","Anakin Skywalker","C-3P0","R2 D2","Princess Leia Organa","Yoda","Obi Wan Kenobi","Han Solo","Luke Skywalker"],
+"limits":["Jar Jar Binks","Emperor Palpatine","Boba Fett","Padme Amidala","Lando Calrissian","Darth Vader","Anakin Skywalker","C-3P0","R2 D2","Obi Wan Kenobi","Yoda","Princess Leia Organa","Han Solo","Luke Skywalker"],
 "discrete":true,
 "reverse":false
 },{
@@ -3533,13 +3497,46 @@ Test rows: 135</code></pre>
 
 </div>
 </div>
-</section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Results</h2>
-<p><em>type your report here, you will likely want multiple code chunks and text intermingled</em></p>
-<p><em>AI use reflection</em> <strong>Link</strong> to the original chat: <strong>The Process</strong> How exactly did you use the tool? <strong>The Impact</strong> How did using AI impact your learning?</p>
+<p>The following code chunks prepare the data for use in a prediction model. They select remaining string columns for one-hot encoding, but keep the numeric columns and fills missing values with the previous filled value. Then the data is split 80/20 training/test, stratified by the target variable. The number of rows in each set is printed to the console.</p>
+<div id="507aaeb2" class="cell" data-execution_count="10">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select string columns for one-hot encoding.</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>X_categorical <span class="op">=</span> X_base.select(pl.col(pl.String))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep numeric columns and fill missing values with the previous filled value.</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>X_numeric <span class="op">=</span> X_base.select(pl.exclude(pl.String)).fill_null(strategy<span class="op">=</span><span class="st">&quot;forward&quot;</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Create one indicator column for each text category.</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>X_dummies <span class="op">=</span> X_categorical.to_dummies()</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Join the numeric and one-hot encoded columns side by side.</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>df_ml <span class="op">=</span> X_numeric.hstack(X_dummies)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="ebcecbb2" class="cell" data-execution_count="11">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_ml.to_numpy()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>x_train, x_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    X,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    y,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    test_size<span class="op">=</span><span class="fl">0.20</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    random_state<span class="op">=</span><span class="dv">76</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    stratify<span class="op">=</span>y,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training rows:&quot;</span>, <span class="bu">len</span>(y_train))</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Test rows:&quot;</span>, <span class="bu">len</span>(y_test))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Training rows: 539
+Test rows: 135</code></pre>
+</div>
+</div>
 <p>The following code chunk trains a Random Forest Classifier on the training data and evaluates its accuracy on the test data. The accuracy score is printed to the console along with whether it meets the threshold of at least 55% accuracy.</p>
-<div id="aec0452b" class="cell" data-execution_count="12">
+<div id="60c06c36" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> RandomForestClassifier(</span>
@@ -3559,8 +3556,12 @@ Test rows: 135</code></pre>
 At least 55% accuracy: True</code></pre>
 </div>
 </div>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
 <p>The confusion matrix below shows the number of true positives, true negatives, false positives and false negatives for the model’s predictions on the test data. As can be seen, the model tends to predict over 50k more than it predicts below, with 108 guesses of 50k+ and only 27 of 50K or below.</p>
-<div id="6df4c03b" class="cell" data-execution_count="13">
+<div id="11219549" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>cm <span class="op">=</span> metrics.confusion_matrix(y_test, y_pred, labels<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">1</span>])</span>
@@ -3597,7 +3598,7 @@ At least 55% accuracy: True</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="JIC1Ur"></div>
+          <div id="Qjy6sW"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3622,7 +3623,7 @@ At least 55% accuracy: True</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("JIC1Ur");
+   const containerDiv = document.getElementById("Qjy6sW");
    let fig = null;
    
    function renderPlot() {
@@ -3752,7 +3753,8 @@ At least 55% accuracy: True</code></pre>
 
 </div>
 </div>
-<div id="ecd0c530" class="cell" data-execution_count="14">
+<p>This feature importance graph highlights the use of certain features that the ML model relies on the most to make its predictions. We can see the top 10 here, with the most important being age, then education, then whether Anakin Skywalker was their favorite character. I think education makes the most sense to me, as the higher your education the better chances you have to make money. Age also makes sense, as the older you are the more opportunity you’ve had to build your career. I find it slightly amusing that Anaking Skywalker being your favourite character is the third most important feature, but I suppose it has some correspondence with the time that the prequels were released and ages of respondents, and not necessarily that making more money says something about your personal character.</p>
+<div id="db388a6f" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>feature_importance <span class="op">=</span> (</span>
@@ -3791,7 +3793,7 @@ At least 55% accuracy: True</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="wpaMCU"></div>
+          <div id="BXiJaK"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3816,7 +3818,7 @@ At least 55% accuracy: True</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("wpaMCU");
+   const containerDiv = document.getElementById("BXiJaK");
    let fig = null;
    
    function renderPlot() {
@@ -3911,7 +3913,9 @@ At least 55% accuracy: True</code></pre>
 
 </div>
 </div>
-<div id="e6e564c4" class="cell" data-execution_count="15">
+<p>The Classification Report below is based on the model we ran above. It shows that the overall accuracy is 67%, which is above the threshold, but not necessarily something I would trust in production. The model is definitely biased toward predicting a respondent has an income of 50k or more per year, as all of the scores are higher in the 1 row (which is when the model predicted 50k+).</p>
+<p>The precision score for 50k or more is 0.69, which means that when the model predicts a respondent has an income of 50k or more, it is correct 69% of the time. The recall score is 0.87, which means that the model correctly identifies 87% of respondents who actually have an income of 50k or more. The f1-score is 0.77, which is a balance between precision and recall. Overall, the model performs better at predicting respondents with an income of 50k or more than those with an income below 50k.</p>
+<div id="1aedabe9" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(metrics.classification_report(y_test, y_pred, zero_division<span class="op">=</span><span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3929,9 +3933,11 @@ weighted avg       0.66      0.67      0.65       135
 </div>
 </div>
 </section>
-<section id="results-1" class="level2">
-<h2 class="anchored" data-anchor-id="results-1">Results</h2>
-<p><em>type your report here</em></p>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>The original goal of this analysis was to see if we could predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey. The model I build achieved an accuracy of 67%, which is above the threshold of 55%, so it does appear that there is some sort of correlation between the survey responses and income. However, the model is biased toward predicting a respondent has an income of 50k or more, which is not ideal. I feel that the model could be biased because of the missing data points, as I tended to drop them rather than fill with a mean or minimum.</p>
+<p>If I were to work further with this data, I might try finding if I can eliminate some of the bias by changing the features the model was allowed to use, or by changing the model parameters. I would also try filling null values with a different strategy. I wonder if minimum would create a more accurate result.</p>
+<p>Overall the main findings of this analysis are that there is a minor correlation between the survey responses and income, but the model is not accurate or precise enough for production use. Further work would need to be done to reduce the bias and improve overall accuracy.</p>
 </section>
 
 </main>

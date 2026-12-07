@@ -276,37 +276,7 @@ X_base = df_model.drop(columns_to_drop)
 y = df_model.get_column("income_50k_plus").to_numpy()
 ```
 
-The following code chunks prepare the data for use in a prediction model. They select remaining string columns for one-hot encoding, but keep the numeric columns and fills missing values with the previous filled value. Then the data is split 80/20 training/test, stratified by the target variable. The number of rows in each set is printed to the console.
-```{python}
-# Select string columns for one-hot encoding.
-X_categorical = X_base.select(pl.col(pl.String))
-
-# Keep numeric columns and fill missing values with the previous filled value.
-X_numeric = X_base.select(pl.exclude(pl.String)).fill_null(strategy="forward")
-
-# Create one indicator column for each text category.
-X_dummies = X_categorical.to_dummies()
-
-# Join the numeric and one-hot encoded columns side by side.
-df_ml = X_numeric.hstack(X_dummies)
-```
-
-```{python}
-X = df_ml.to_numpy()
-
-x_train, x_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.20,
-    random_state=76,
-    stratify=y,
-)
-
-print("Training rows:", len(y_train))
-print("Test rows:", len(y_test))
-```
-
-## Validation of the dataset is done by recrating test graphs from an article.
+### Validation of the dataset is done by recrating test graphs from an article.
 
 Graph 1:
 *AI was used to help get the formatting correct, and find specific small syntax for minute changes to make a match to the article*
@@ -515,7 +485,35 @@ favorability_plot
 ```
 
 
-## Results
+The following code chunks prepare the data for use in a prediction model. They select remaining string columns for one-hot encoding, but keep the numeric columns and fills missing values with the previous filled value. Then the data is split 80/20 training/test, stratified by the target variable. The number of rows in each set is printed to the console.
+```{python}
+# Select string columns for one-hot encoding.
+X_categorical = X_base.select(pl.col(pl.String))
+
+# Keep numeric columns and fill missing values with the previous filled value.
+X_numeric = X_base.select(pl.exclude(pl.String)).fill_null(strategy="forward")
+
+# Create one indicator column for each text category.
+X_dummies = X_categorical.to_dummies()
+
+# Join the numeric and one-hot encoded columns side by side.
+df_ml = X_numeric.hstack(X_dummies)
+```
+
+```{python}
+X = df_ml.to_numpy()
+
+x_train, x_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=76,
+    stratify=y,
+)
+
+print("Training rows:", len(y_train))
+print("Test rows:", len(y_test))
+```
 
 The following code chunk trains a Random Forest Classifier on the training data and evaluates its accuracy on the test data. The accuracy score is printed to the console along with whether it meets the threshold of at least 55% accuracy.
 ```{python}
@@ -531,6 +529,9 @@ accuracy = metrics.accuracy_score(y_test, y_pred)
 print(f"Test accuracy: {accuracy:.3f}")
 print("At least 55% accuracy:", accuracy >= 0.55)
 ```
+
+
+## Results
 
 The confusion matrix below shows the number of true positives, true negatives, false positives and false negatives for the model's predictions on the test data. As can be seen, the model tends to predict over 50k more than it predicts below, with 108 guesses of 50k+ and only 27 of 50K or below. 
 ```{python}
@@ -588,7 +589,7 @@ feature_plot = (
 feature_plot
 ```
 
-The performance metrics below are based on the model we ran above. They show that the overall accuracy is 67%, which is above the threshold, but not necessarily something I would trust in production. The model is definitely biased toward predicting a respondent has an income of 50k or more per year, as all of the scores are higher in the 1 row (which is when the model predicted 50k+). 
+The Classification Report below is based on the model we ran above. It shows that the overall accuracy is 67%, which is above the threshold, but not necessarily something I would trust in production. The model is definitely biased toward predicting a respondent has an income of 50k or more per year, as all of the scores are higher in the 1 row (which is when the model predicted 50k+). 
 
 The precision score for 50k or more is 0.69, which means that when the model predicts a respondent has an income of 50k or more, it is correct 69% of the time. The recall score is 0.87, which means that the model correctly identifies 87% of respondents who actually have an income of 50k or more. The f1-score is 0.77, which is a balance between precision and recall. Overall, the model performs better at predicting respondents with an income of 50k or more than those with an income below 50k.
 ```{python}
