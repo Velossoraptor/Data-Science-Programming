@@ -96,26 +96,18 @@ df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_nam
 ```
 
 
-<!-- Rather than a simple write up like we have been doing so far, this project requires a more structured approach. You will need to show you have completed the tasks, but will structure the report in a way that is more like a client report. The report will be structured as follows:
-
- - Executive Summary: This is a high level overview of the analysis, including the problem statement, the data used, and the main findings. It should be concise and to the point, summarizing the key insights/recommendations without going into too much detail. These are usually bullet points, no graphs. PLEASE EXPLICITLY STATE IN THIS SECTION WHETHER YOU DID THE STRETCH OR NOT! 
- - Methods: this is a high level overview of the methods used in the analysis. This should include an explanation of data preparation steps, especially how you dealt with each categorical variable and why. Showing the resulting or original distribution of variables may be helpful. Describe how you handled missing values and outliers. How did/might your decisions impact results? Explain any feature engineering steps you took. This is also where you will put the graphs you recreated to show you validated the dataset and that it matches the article.
- - Results: this is a more in-depth explanation of results. A classification report and feature importance graphs belong here.
- - Conclusion: this is where you will discuss the implication of the results, including any limitations of the analysis, and recommendations for actions/future work. It may feel repetitive to the executive summary, but it should be more detailed and include any additional insights you gained from the analysis. -->
-
-
 ## Executive Summary
 
 - Problem Statement: The goal of this analysis is to see if we can predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey.
 - Data Used: The data used for this analysis is a collection of survey responses to a Star Wars survey, including demographic information and responses to various questions about the Star Wars franchise.
-- Main Findings: There is a correlation, but the model would have to be further refined to be used in production.
-- Stretch Completed: Yes (See Validation of Dataset under Methods for graphs recreated from the article)
+- Main Findings: There appears to be a correlation, but the model would have to be further refined to be used in production. It has a 67% accuracy rating and has a bias toward $50K+ predictions.
+- Stretch Completed: Yes (See "Dataset Validation" under Methods for graphs recreated from the article)
 
 
 
 ## Methods
 
-This code chunk uses regular expressions to extract first name, last name, and email domain from the provided email. (which is assumed to have been required in a 'first.last@domain.something' format) The first 5 rows are displayed below to show the format of the extracted data.
+This code chunk uses regular expressions to extract first name, last name, and email domain from the provided email (which is assumed to have been required in a 'first.last@domain.something' format.) The first 5 rows are displayed below to show the format of the extracted data.
 ```{python}
 # extract first, last and domain from email
 df_named = df.with_columns(
@@ -140,7 +132,7 @@ df_named.select("email", "first_name", "last_name", "email_domain").head(5)
 ```
 
 
-This code chunk counts the number of respondents per email domain and creates a bar chart to visualize the distribution. As you can see, the most common email domain among participants is gmail, followed ny myorg and yahoo.
+This code chunk counts the number of respondents per email domain and creates a bar chart to visualize the distribution. As you can see, the most common email domain among participants is Gmail, followed by Myorg and Yahoo.
 ```{python}
 # Get counts
 domain_counts = (
@@ -166,7 +158,7 @@ email_count_plot = (
 email_count_plot
 ```
 
-This code chunk filters the dataset to include only respondents who have seen at least one Star Wars film by checking if any of the episode columns are not null, rather than using the 'seen_any' column, as that column is inconsistent with other responses. The number of respondents who have seen at least one film is printed to the console, and is 835.
+This code chunk filters the dataset to include only respondents who have seen at least one Star Wars film by checking if any of the episode columns are not null, rather than using the 'seen_any' column, as that column is inconsistent with other responses. Some respondents answered that they had not seen any in this question, and then checked that they had seen a specific episode later in the survey.The number of respondents who have seen at least one film is printed to the console, and is 835.
 ```{python}
 df_seen_any = df_named.filter(
     # Returns true if any of the included are true
@@ -178,7 +170,7 @@ df_seen_any = df_named.filter(
 print("Respondents who saw at least one film:", df_seen_any.height)
 ```
 
-This code chunk maps education, favorability, income and age responses to numeric values for use in a prediction model. Mapping for education and favorability use a dictionary map, while income and age use regex to extract the lower endpoint of the chosen range. Missing values are flagged and displayed in a new column titled "missing_[value]". The original columns are dropped afterward, and the first 5 rows of the resulting dataframe are displayed below.
+This code chunk maps education, favorability, income and age responses to numeric values for use in a prediction model. Mapping for education and favorability uses a dictionary map, while income and age use regex to extract the lower endpoint of the chosen range. Missing values are filtered and displayed in a new column titled "missing_[value]". The original columns are dropped afterward, and the first 5 rows of the resulting dataframe are displayed below.
 ```{python}
 edu_map = {
     "Less than high school degree": 9,
@@ -249,7 +241,7 @@ numeric_fav_cols = [f"{col}_num" for col in fav_cols]
 df_prep.select("age_num", "education_num", "income_num", *numeric_fav_cols).head()
 ```
 
-This code chunk creates a new identifying column that indicates whether a respondent has an income of $50,000 or more. It then drops identifying columns and the original income amount, along with some other columns that are not numeric or useful for the prediction model. X_base is the resulting dataframe with only numeric columns, and y is the target variable. 
+This code chunk creates a new answer key column that indicates whether a respondent has an income of $50,000 or more. It then drops other answer leaking columns and the original income amount, along with some other columns that are not numeric or useful for the prediction model (excludes respondent ID, name, email, and income.) x_base is the resulting dataframe with only numeric columns, and y is the target variable. 
 ```{python}
 # Create Identifying column
 df_model = (
@@ -276,12 +268,13 @@ X_base = df_model.drop(columns_to_drop)
 y = df_model.get_column("income_50k_plus").to_numpy()
 ```
 
-### Validation of the dataset is done by recrating test graphs from an article.
+### Dataset Validation
+Recreated from an article using the same data.
 
 Graph 1:
 *AI was used to help get the formatting correct, and find specific small syntax for minute changes to make a match to the article*
 
-We can see that not all of our respondents are familiar with the discourse over who shot first generated by the two versions of the film. It seems like 39% of respondents watched the version where Han shoots first, 24% saw Greedo first, and 37% have no idea that there are two different versions!
+We can see that not all of our respondents are familiar with the discourse over "Who shot first?" generated by the two versions of the film. 39% of respondents answered that Han shot first, 24% said Greedo did, and 37% werent sure what the question pertained to. This could indicate that of those who answered the question, more people have watched the version where Han shoots first, or that they are more familiar with that version of events. It could also indicate that more people are familiar with the discourse over the two versions of the film, and have heard that Han shot first, even if they havent seen the film themselves.
 ```{python}
 who_shot_df = (
     df.filter(pl.col("who_shot_first").is_not_null())
@@ -353,9 +346,9 @@ who_shot
 ```
 
 Graph 2:
-*AI was used to learn about facet grids which allowed the 4 side by side columns of bars, and then was used to fine tune the formatting. (I had it clean up my existing patchy code and comment everything)*
+*AI was used to learn about facet grids which allowed the 4 side by side columns of bars, and then was used to fine-tune the formatting. (I had it clean up my existing patchy code and comment everything)*
 
-We can see that the most favorable character is Luke Skywalker, followed by Han Solo and Obi Wan Kenobi. The least favourable character is unsurprisingly Jar Jar Binks, the single most hated character in all of Starwars, more so than Emperor Palpatine, the source of all the galaxies sorrows!
+We can see that the most favorable character is Luke Skywalker, followed by Han Solo and Obi-Wan Kenobi. The least favorable character is unsurprisingly Jar Jar Binks, the single most hated character in all of Star Wars, more so than Emperor Palpatine, the source of all the galaxy's sorrows! (Previous statement is subjective and not entirely based on data, however there are many people who agree)
 
 ```{python}
 
@@ -485,7 +478,7 @@ favorability_plot
 ```
 
 
-The following code chunks prepare the data for use in a prediction model. They select remaining string columns for one-hot encoding, but keep the numeric columns and fills missing values with the previous filled value. Then the data is split 80/20 training/test, stratified by the target variable. The number of rows in each set is printed to the console.
+The following code chunks prepare the data for use in a prediction model. They select remaining string columns for one-hot encoding as they had no inherent hierarchy, but keep the numeric columns and fill missing values with the previous filled value. I chose this strategy arbitrarily as it didn't make sense to fill with a mean of .5, and the other option was to backward fill. Then the data is split 80% training 20% testing, stratified by the target variable. The number of rows in each set is printed to the console.
 ```{python}
 # Select string columns for one-hot encoding.
 X_categorical = X_base.select(pl.col(pl.String))
@@ -515,7 +508,7 @@ print("Training rows:", len(y_train))
 print("Test rows:", len(y_test))
 ```
 
-The following code chunk trains a Random Forest Classifier on the training data and evaluates its accuracy on the test data. The accuracy score is printed to the console along with whether it meets the threshold of at least 55% accuracy.
+The following code chunk trains a Random Forest Classifier on the training data and evaluates its accuracy on the test data. The accuracy score is printed to the console along with whether it meets the threshold of at least 55% accuracy in the Unit 5 Task 3 Assignment.
 ```{python}
 model = RandomForestClassifier(
     n_estimators=100,
@@ -533,7 +526,7 @@ print("At least 55% accuracy:", accuracy >= 0.55)
 
 ## Results
 
-The confusion matrix below shows the number of true positives, true negatives, false positives and false negatives for the model's predictions on the test data. As can be seen, the model tends to predict over 50k more than it predicts below, with 108 guesses of 50k+ and only 27 of 50K or below. 
+The confusion matrix below shows the number of true positives, true negatives, false positives and false negatives for the model's predictions on the test data. As can be seen, the model tends to predict over $50k more than it predicts below, with 108 predictions of $50k+ and only 27 of below $50k. 
 ```{python}
 cm = metrics.confusion_matrix(y_test, y_pred, labels=[0, 1])
 
@@ -560,7 +553,7 @@ cm_plot = (
 cm_plot
 ```
 
-This feature importance graph highlights the use of certain features that the ML model relies on the most to make its predictions. We can see the top 10 here, with the most important being age, then education, then whether Anakin Skywalker was their favorite character. I think education makes the most sense to me, as the higher your education the better chances you have to make money. Age also makes sense, as the older you are the more opportunity you've had to build your career. I find it slightly amusing that Anaking Skywalker being your favourite character is the third most important feature, but I suppose it has some correspondence with the time that the prequels were released and ages of respondents, and not necessarily that making more money says something about your personal character.
+This feature importance graph highlights the use of features that the ML relied on the most. We can see the top 10 here, with the most important being age, then education, then whether Anakin Skywalker was their favorite character. Education makes sense, as the higher your education, the more chances you have to make money due to more opportunities. Age also makes sense, as the older you are the more opportunity you've had to build your career.
 ```{python}
 feature_importance = (
     pl.DataFrame({
@@ -589,17 +582,19 @@ feature_plot = (
 feature_plot
 ```
 
-The Classification Report below is based on the model we ran above. It shows that the overall accuracy is 67%, which is above the threshold, but not necessarily something I would trust in production. The model is definitely biased toward predicting a respondent has an income of 50k or more per year, as all of the scores are higher in the 1 row (which is when the model predicted 50k+). 
+The classification report below is based on the model we ran above. It shows that the overall accuracy is 67%, which is above the threshold, but not necessarily something that should be trusted in production. The model is definitely favours and performs better on the higher-income class, as all of the scores are higher in the 1 row (which is when the model predicted $50k+). 
 
-The precision score for 50k or more is 0.69, which means that when the model predicts a respondent has an income of 50k or more, it is correct 69% of the time. The recall score is 0.87, which means that the model correctly identifies 87% of respondents who actually have an income of 50k or more. The f1-score is 0.77, which is a balance between precision and recall. Overall, the model performs better at predicting respondents with an income of 50k or more than those with an income below 50k.
+The precision score for $50k or more is 0.69, which means that when the model predicts a respondent has an income of $50k or more, it is correct 69% of the time. The recall score is 0.87, which means that the model correctly identifies 87% of respondents who actually have an income of $50k or more. The F1-score is 0.77, which is a balance between precision and recall. Overall, the model performs better at predicting respondents with an income of $50k or more than those with an income below $50k.
+
+The lower-income class has a precision of 0.59, or 59%, and a recall of 0.33, or 33%. Its F1-score is 0.42, which is much lower than the higher-income class.
 ```{python}
 print(metrics.classification_report(y_test, y_pred, zero_division=0))
 ```
 
 ## Conclusion
 
-The original goal of this analysis was to see if we could predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey. The model I build achieved an accuracy of 67%, which is above the threshold of 55%, so it does appear that there is some sort of correlation between the survey responses and income. However, the model is biased toward predicting a respondent has an income of 50k or more, which is not ideal. I feel that the model could be biased because of the missing data points, as I tended to drop them rather than fill with a mean or minimum. 
+The original goal of this analysis was to see if we could predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey. While it may appear that there may be some sort of correlation between the survey responses and income as the model achieved an accuracy of 67%, which is above the 55% threshold, there are other possible explanations for this result. The model is biased toward predicting a respondent has an income of $50k or more, which is not ideal. The model could be biased because of the missing data points, as they are dropped rather than filled with a mean or minimum. It's also possible that the sample of respondents is not representative of the population, and was simply skewed toward higher-income respondents.
 
-If I were to work further with this data, I might try finding if I can eliminate some of the bias by changing the features the model was allowed to use, or by changing the model parameters. I would also try filling null values with a different strategy. I wonder if minimum would create a more accurate result.
+If I were to work further with this data, I might investigate whether I can eliminate the difference in performance between classes by changing the features the model was allowed to use, or by changing the model parameters. I would also try filling null values with a different strategy. I wonder if filling null falues with minimum would create a more accurate result.
 
 Overall the main findings of this analysis are that there is a minor correlation between the survey responses and income, but the model is not accurate or precise enough for production use. Further work would need to be done to reduce the bias and improve overall accuracy.

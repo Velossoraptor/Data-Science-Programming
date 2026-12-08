@@ -2259,13 +2259,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#executive-summary" id="toc-executive-summary">Executive Summary</a></li>
   <li><a href="#methods" id="toc-methods">Methods</a>
   <ul>
-  <li><a href="#validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article." id="toc-validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article.">Validation of the dataset is done by recrating test graphs from an article.</a></li>
+  <li><a href="#dataset-validation" id="toc-dataset-validation">Dataset Validation</a></li>
   </ul></li>
   <li><a href="#results" id="toc-results">Results</a></li>
   <li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
   </ul>
 </nav>
-<div id="569240fc" class="cell" data-execution_count="1">
+<div id="4cca732c" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Imports</span></span>
@@ -2287,7 +2287,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <!-- The first 10 rows are not part of the datset we need.
 
 The columns headers are split across two rows. We need to clean and simplify the column headers-->
-<div id="468b1079" class="cell" data-execution_count="2">
+<div id="88ea152c" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading and Tidying data into a useable dataframe</span></span>
@@ -2338,25 +2338,19 @@ The columns headers are split across two rows. We need to clean and simplify the
 <span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_csv(data_url, skip_rows<span class="op">=</span><span class="dv">12</span>, has_header<span class="op">=</span><span class="va">False</span>, new_columns <span class="op">=</span> new_names )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<!-- Rather than a simple write up like we have been doing so far, this project requires a more structured approach. You will need to show you have completed the tasks, but will structure the report in a way that is more like a client report. The report will be structured as follows:
-
- - Executive Summary: This is a high level overview of the analysis, including the problem statement, the data used, and the main findings. It should be concise and to the point, summarizing the key insights/recommendations without going into too much detail. These are usually bullet points, no graphs. PLEASE EXPLICITLY STATE IN THIS SECTION WHETHER YOU DID THE STRETCH OR NOT! 
- - Methods: this is a high level overview of the methods used in the analysis. This should include an explanation of data preparation steps, especially how you dealt with each categorical variable and why. Showing the resulting or original distribution of variables may be helpful. Describe how you handled missing values and outliers. How did/might your decisions impact results? Explain any feature engineering steps you took. This is also where you will put the graphs you recreated to show you validated the dataset and that it matches the article.
- - Results: this is a more in-depth explanation of results. A classification report and feature importance graphs belong here.
- - Conclusion: this is where you will discuss the implication of the results, including any limitations of the analysis, and recommendations for actions/future work. It may feel repetitive to the executive summary, but it should be more detailed and include any additional insights you gained from the analysis. -->
 <section id="executive-summary" class="level2">
 <h2 class="anchored" data-anchor-id="executive-summary">Executive Summary</h2>
 <ul>
 <li>Problem Statement: The goal of this analysis is to see if we can predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey.</li>
 <li>Data Used: The data used for this analysis is a collection of survey responses to a Star Wars survey, including demographic information and responses to various questions about the Star Wars franchise.</li>
-<li>Main Findings: There is a correlation, but the model would have to be further refined to be used in production.</li>
-<li>Stretch Completed: Yes (See Validation of Dataset under Methods for graphs recreated from the article)</li>
+<li>Main Findings: There appears to be a correlation, but the model would have to be further refined to be used in production. It has a 67% accuracy rating and has a bias toward $50K+ predictions.</li>
+<li>Stretch Completed: Yes (See “Dataset Validation” under Methods for graphs recreated from the article)</li>
 </ul>
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<p>This code chunk uses regular expressions to extract first name, last name, and email domain from the provided email. (which is assumed to have been required in a ‘first.last@domain.something’ format) The first 5 rows are displayed below to show the format of the extracted data.</p>
-<div id="5781fba6" class="cell" data-execution_count="3">
+<p>This code chunk uses regular expressions to extract first name, last name, and email domain from the provided email (which is assumed to have been required in a ‘first.last@domain.something’ format.) The first 5 rows are displayed below to show the format of the extracted data.</p>
+<div id="01e60ccb" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># extract first, last and domain from email</span></span>
@@ -2440,8 +2434,8 @@ white-space: pre-wrap;
 </div>
 </div>
 </div>
-<p>This code chunk counts the number of respondents per email domain and creates a bar chart to visualize the distribution. As you can see, the most common email domain among participants is gmail, followed ny myorg and yahoo.</p>
-<div id="76174805" class="cell" data-execution_count="4">
+<p>This code chunk counts the number of respondents per email domain and creates a bar chart to visualize the distribution. As you can see, the most common email domain among participants is Gmail, followed by Myorg and Yahoo.</p>
+<div id="c71e0c33" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get counts</span></span>
@@ -2477,7 +2471,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="ig6G5x"></div>
+          <div id="TarCdo"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2502,7 +2496,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("ig6G5x");
+   const containerDiv = document.getElementById("TarCdo");
    let fig = null;
    
    function renderPlot() {
@@ -2604,8 +2598,8 @@ white-space: pre-wrap;
 
 </div>
 </div>
-<p>This code chunk filters the dataset to include only respondents who have seen at least one Star Wars film by checking if any of the episode columns are not null, rather than using the ‘seen_any’ column, as that column is inconsistent with other responses. The number of respondents who have seen at least one film is printed to the console, and is 835.</p>
-<div id="c21a0b30" class="cell" data-execution_count="5">
+<p>This code chunk filters the dataset to include only respondents who have seen at least one Star Wars film by checking if any of the episode columns are not null, rather than using the ‘seen_any’ column, as that column is inconsistent with other responses. Some respondents answered that they had not seen any in this question, and then checked that they had seen a specific episode later in the survey.The number of respondents who have seen at least one film is printed to the console, and is 835.</p>
+<div id="a83fce9d" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df_seen_any <span class="op">=</span> df_named.<span class="bu">filter</span>(</span>
@@ -2621,8 +2615,8 @@ white-space: pre-wrap;
 <pre><code>Respondents who saw at least one film: 835</code></pre>
 </div>
 </div>
-<p>This code chunk maps education, favorability, income and age responses to numeric values for use in a prediction model. Mapping for education and favorability use a dictionary map, while income and age use regex to extract the lower endpoint of the chosen range. Missing values are flagged and displayed in a new column titled “missing_[value]”. The original columns are dropped afterward, and the first 5 rows of the resulting dataframe are displayed below.</p>
-<div id="0ad1aa83" class="cell" data-execution_count="6">
+<p>This code chunk maps education, favorability, income and age responses to numeric values for use in a prediction model. Mapping for education and favorability uses a dictionary map, while income and age use regex to extract the lower endpoint of the chosen range. Missing values are filtered and displayed in a new column titled “missing_[value]”. The original columns are dropped afterward, and the first 5 rows of the resulting dataframe are displayed below.</p>
+<div id="d05fae17" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>edu_map <span class="op">=</span> {</span>
@@ -2844,8 +2838,8 @@ white-space: pre-wrap;
 </div>
 </div>
 </div>
-<p>This code chunk creates a new identifying column that indicates whether a respondent has an income of $50,000 or more. It then drops identifying columns and the original income amount, along with some other columns that are not numeric or useful for the prediction model. X_base is the resulting dataframe with only numeric columns, and y is the target variable.</p>
-<div id="1d65c419" class="cell" data-execution_count="7">
+<p>This code chunk creates a new answer key column that indicates whether a respondent has an income of $50,000 or more. It then drops other answer leaking columns and the original income amount, along with some other columns that are not numeric or useful for the prediction model (excludes respondent ID, name, email, and income.) x_base is the resulting dataframe with only numeric columns, and y is the target variable.</p>
+<div id="5d24e1c6" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create Identifying column</span></span>
@@ -2873,11 +2867,12 @@ white-space: pre-wrap;
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df_model.get_column(<span class="st">&quot;income_50k_plus&quot;</span>).to_numpy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<section id="validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article." class="level3">
-<h3 class="anchored" data-anchor-id="validation-of-the-dataset-is-done-by-recrating-test-graphs-from-an-article.">Validation of the dataset is done by recrating test graphs from an article.</h3>
+<section id="dataset-validation" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-validation">Dataset Validation</h3>
+<p>Recreated from an article using the same data.</p>
 <p>Graph 1: <em>AI was used to help get the formatting correct, and find specific small syntax for minute changes to make a match to the article</em></p>
-<p>We can see that not all of our respondents are familiar with the discourse over who shot first generated by the two versions of the film. It seems like 39% of respondents watched the version where Han shoots first, 24% saw Greedo first, and 37% have no idea that there are two different versions!</p>
-<div id="63b38768" class="cell" data-execution_count="8">
+<p>We can see that not all of our respondents are familiar with the discourse over “Who shot first?” generated by the two versions of the film. 39% of respondents answered that Han shot first, 24% said Greedo did, and 37% werent sure what the question pertained to. This could indicate that of those who answered the question, more people have watched the version where Han shoots first, or that they are more familiar with that version of events. It could also indicate that more people are familiar with the discourse over the two versions of the film, and have heard that Han shot first, even if they havent seen the film themselves.</p>
+<div id="6e441fb4" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>who_shot_df <span class="op">=</span> (</span>
@@ -2958,7 +2953,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="7uA1D6"></div>
+          <div id="o6XJfx"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2983,15 +2978,15 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("7uA1D6");
+   const containerDiv = document.getElementById("o6XJfx");
    let fig = null;
    
    function renderPlot() {
        if (fig === null) {
            const plotSpec = {
 "data":{
-"who_shot_first":["I don't understand this question","Greedo","Han"],
-"percentage":[37.0,24.0,39.0]
+"who_shot_first":["Greedo","I don't understand this question","Han"],
+"percentage":[24.0,37.0,39.0]
 },
 "mapping":{
 "x":"percentage",
@@ -3157,9 +3152,9 @@ white-space: pre-wrap;
 
 </div>
 </div>
-<p>Graph 2: <em>AI was used to learn about facet grids which allowed the 4 side by side columns of bars, and then was used to fine tune the formatting. (I had it clean up my existing patchy code and comment everything)</em></p>
-<p>We can see that the most favorable character is Luke Skywalker, followed by Han Solo and Obi Wan Kenobi. The least favourable character is unsurprisingly Jar Jar Binks, the single most hated character in all of Starwars, more so than Emperor Palpatine, the source of all the galaxies sorrows!</p>
-<div id="0afc8c22" class="cell" data-execution_count="9">
+<p>Graph 2: <em>AI was used to learn about facet grids which allowed the 4 side by side columns of bars, and then was used to fine-tune the formatting. (I had it clean up my existing patchy code and comment everything)</em></p>
+<p>We can see that the most favorable character is Luke Skywalker, followed by Han Solo and Obi-Wan Kenobi. The least favorable character is unsurprisingly Jar Jar Binks, the single most hated character in all of Star Wars, more so than Emperor Palpatine, the source of all the galaxy’s sorrows! (Previous statement is subjective and not entirely based on data, however there are many people who agree)</p>
+<div id="da686f2b" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get all favorability columns, unpivot on character name and rating, and filter out nulls</span></span>
@@ -3296,7 +3291,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="u7ykjb"></div>
+          <div id="LW1lNE"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3321,16 +3316,16 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("u7ykjb");
+   const containerDiv = document.getElementById("LW1lNE");
    let fig = null;
    
    function renderPlot() {
        if (fig === null) {
            const plotSpec = {
 "data":{
-"character":["Han Solo","R2 D2","Jar Jar Binks","Jar Jar Binks","Obi Wan Kenobi","Emperor Palpatine","Lando Calrissian","Boba Fett","Boba Fett","C-3P0","Han Solo","Luke Skywalker","Luke Skywalker","Princess Leia Organa","Obi Wan Kenobi","Emperor Palpatine","C-3P0","Princess Leia Organa","Anakin Skywalker","R2 D2","Obi Wan Kenobi","Emperor Palpatine","Darth Vader","Lando Calrissian","Lando Calrissian","Lando Calrissian","C-3P0","C-3P0","Yoda","Luke Skywalker","Padme Amidala","Padme Amidala","Emperor Palpatine","R2 D2","Obi Wan Kenobi","Yoda","Han Solo","Luke Skywalker","Anakin Skywalker","Padme Amidala","Darth Vader","Boba Fett","Yoda","Anakin Skywalker","Anakin Skywalker","R2 D2","Padme Amidala","Darth Vader","Boba Fett","Han Solo","Princess Leia Organa","Princess Leia Organa","Jar Jar Binks","Jar Jar Binks","Darth Vader","Yoda"],
-"category":["Favorable","Favorable","Favorable","Unfavorable","Favorable","Unfamiliar","Favorable","Unfavorable","Neutral","Unfavorable","Neutral","Favorable","Unfamiliar","Unfavorable","Neutral","Favorable","Neutral","Neutral","Neutral","Neutral","Unfavorable","Neutral","Unfavorable","Unfamiliar","Neutral","Unfavorable","Favorable","Unfamiliar","Unfamiliar","Unfavorable","Favorable","Unfamiliar","Unfavorable","Unfamiliar","Unfamiliar","Unfavorable","Unfavorable","Neutral","Favorable","Neutral","Unfamiliar","Favorable","Favorable","Unfavorable","Unfamiliar","Unfavorable","Unfavorable","Favorable","Unfamiliar","Unfamiliar","Favorable","Unfamiliar","Unfamiliar","Neutral","Neutral","Neutral"],
-"percentage":[92.0,90.0,29.0,37.0,91.0,19.0,45.0,17.0,31.0,4.0,5.0,93.0,1.0,2.0,5.0,31.0,10.0,6.0,16.0,7.0,2.0,26.0,30.0,18.0,29.0,9.0,85.0,2.0,1.0,2.0,43.0,20.0,24.0,1.0,2.0,2.0,1.0,5.0,62.0,25.0,1.0,36.0,91.0,15.0,6.0,2.0,11.0,58.0,16.0,2.0,91.0,1.0,13.0,20.0,10.0,6.0]
+"character":["Han Solo","Luke Skywalker","Princess Leia Organa","Princess Leia Organa","Anakin Skywalker","Obi Wan Kenobi","Boba Fett","R2 D2","R2 D2","Han Solo","Yoda","Obi Wan Kenobi","Emperor Palpatine","Darth Vader","Lando Calrissian","R2 D2","Luke Skywalker","Padme Amidala","Yoda","Obi Wan Kenobi","Emperor Palpatine","Darth Vader","Lando Calrissian","Boba Fett","Jar Jar Binks","Jar Jar Binks","Jar Jar Binks","Anakin Skywalker","Anakin Skywalker","Emperor Palpatine","Boba Fett","C-3P0","Luke Skywalker","Princess Leia Organa","Emperor Palpatine","Darth Vader","Lando Calrissian","C-3P0","R2 D2","Han Solo","Han Solo","Padme Amidala","Yoda","Princess Leia Organa","Anakin Skywalker","Darth Vader","Boba Fett","Luke Skywalker","Padme Amidala","Yoda","Obi Wan Kenobi","C-3P0","Jar Jar Binks","Padme Amidala","Lando Calrissian","C-3P0"],
+"category":["Favorable","Favorable","Favorable","Unfamiliar","Unfamiliar","Favorable","Unfavorable","Neutral","Unfavorable","Neutral","Favorable","Neutral","Favorable","Neutral","Favorable","Unfamiliar","Neutral","Neutral","Unfamiliar","Unfamiliar","Neutral","Unfavorable","Unfamiliar","Neutral","Unfamiliar","Unfavorable","Neutral","Unfavorable","Neutral","Unfavorable","Unfamiliar","Unfavorable","Unfavorable","Neutral","Unfamiliar","Favorable","Neutral","Unfamiliar","Favorable","Unfavorable","Unfamiliar","Unfamiliar","Unfavorable","Unfavorable","Favorable","Unfamiliar","Favorable","Unfamiliar","Favorable","Neutral","Unfavorable","Neutral","Favorable","Unfavorable","Unfavorable","Favorable"],
+"percentage":[92.0,93.0,91.0,1.0,6.0,91.0,17.0,7.0,2.0,5.0,91.0,5.0,31.0,10.0,45.0,1.0,5.0,25.0,1.0,2.0,26.0,30.0,18.0,31.0,13.0,37.0,20.0,15.0,16.0,24.0,16.0,4.0,2.0,6.0,19.0,58.0,29.0,2.0,90.0,1.0,2.0,20.0,2.0,2.0,62.0,1.0,36.0,1.0,43.0,6.0,2.0,10.0,29.0,11.0,9.0,85.0]
 },
 "mapping":{
 "x":"percentage",
@@ -3416,7 +3411,7 @@ white-space: pre-wrap;
 "expand":[0.0,0.0]
 },{
 "aesthetic":"y",
-"limits":["Jar Jar Binks","Emperor Palpatine","Boba Fett","Padme Amidala","Lando Calrissian","Darth Vader","Anakin Skywalker","C-3P0","R2 D2","Obi Wan Kenobi","Yoda","Princess Leia Organa","Han Solo","Luke Skywalker"],
+"limits":["Jar Jar Binks","Emperor Palpatine","Boba Fett","Padme Amidala","Lando Calrissian","Darth Vader","Anakin Skywalker","C-3P0","R2 D2","Princess Leia Organa","Obi Wan Kenobi","Yoda","Han Solo","Luke Skywalker"],
 "discrete":true,
 "reverse":false
 },{
@@ -3497,8 +3492,8 @@ white-space: pre-wrap;
 
 </div>
 </div>
-<p>The following code chunks prepare the data for use in a prediction model. They select remaining string columns for one-hot encoding, but keep the numeric columns and fills missing values with the previous filled value. Then the data is split 80/20 training/test, stratified by the target variable. The number of rows in each set is printed to the console.</p>
-<div id="507aaeb2" class="cell" data-execution_count="10">
+<p>The following code chunks prepare the data for use in a prediction model. They select remaining string columns for one-hot encoding as they had no inherent hierarchy, but keep the numeric columns and fill missing values with the previous filled value. I chose this strategy arbitrarily as it didn’t make sense to fill with a mean of .5, and the other option was to backward fill. Then the data is split 80% training 20% testing, stratified by the target variable. The number of rows in each set is printed to the console.</p>
+<div id="b905b8c7" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select string columns for one-hot encoding.</span></span>
@@ -3514,7 +3509,7 @@ white-space: pre-wrap;
 <span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>df_ml <span class="op">=</span> X_numeric.hstack(X_dummies)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="ebcecbb2" class="cell" data-execution_count="11">
+<div id="d28f9b27" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_ml.to_numpy()</span>
@@ -3535,8 +3530,8 @@ white-space: pre-wrap;
 Test rows: 135</code></pre>
 </div>
 </div>
-<p>The following code chunk trains a Random Forest Classifier on the training data and evaluates its accuracy on the test data. The accuracy score is printed to the console along with whether it meets the threshold of at least 55% accuracy.</p>
-<div id="60c06c36" class="cell" data-execution_count="12">
+<p>The following code chunk trains a Random Forest Classifier on the training data and evaluates its accuracy on the test data. The accuracy score is printed to the console along with whether it meets the threshold of at least 55% accuracy in the Unit 5 Task 3 Assignment.</p>
+<div id="d17c9ad2" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> RandomForestClassifier(</span>
@@ -3560,8 +3555,8 @@ At least 55% accuracy: True</code></pre>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
-<p>The confusion matrix below shows the number of true positives, true negatives, false positives and false negatives for the model’s predictions on the test data. As can be seen, the model tends to predict over 50k more than it predicts below, with 108 guesses of 50k+ and only 27 of 50K or below.</p>
-<div id="11219549" class="cell" data-execution_count="13">
+<p>The confusion matrix below shows the number of true positives, true negatives, false positives and false negatives for the model’s predictions on the test data. As can be seen, the model tends to predict over $50k more than it predicts below, with 108 predictions of $50k+ and only 27 of below $50k.</p>
+<div id="6363f8c6" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>cm <span class="op">=</span> metrics.confusion_matrix(y_test, y_pred, labels<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">1</span>])</span>
@@ -3598,7 +3593,7 @@ At least 55% accuracy: True</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="Qjy6sW"></div>
+          <div id="ajmgmu"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3623,7 +3618,7 @@ At least 55% accuracy: True</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("Qjy6sW");
+   const containerDiv = document.getElementById("ajmgmu");
    let fig = null;
    
    function renderPlot() {
@@ -3753,8 +3748,8 @@ At least 55% accuracy: True</code></pre>
 
 </div>
 </div>
-<p>This feature importance graph highlights the use of certain features that the ML model relies on the most to make its predictions. We can see the top 10 here, with the most important being age, then education, then whether Anakin Skywalker was their favorite character. I think education makes the most sense to me, as the higher your education the better chances you have to make money. Age also makes sense, as the older you are the more opportunity you’ve had to build your career. I find it slightly amusing that Anaking Skywalker being your favourite character is the third most important feature, but I suppose it has some correspondence with the time that the prequels were released and ages of respondents, and not necessarily that making more money says something about your personal character.</p>
-<div id="db388a6f" class="cell" data-execution_count="14">
+<p>This feature importance graph highlights the use of features that the ML relied on the most. We can see the top 10 here, with the most important being age, then education, then whether Anakin Skywalker was their favorite character. Education makes sense, as the higher your education, the more chances you have to make money due to more opportunities. Age also makes sense, as the older you are the more opportunity you’ve had to build your career.</p>
+<div id="c0a002e1" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>feature_importance <span class="op">=</span> (</span>
@@ -3793,7 +3788,7 @@ At least 55% accuracy: True</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="BXiJaK"></div>
+          <div id="TcoWAY"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3818,7 +3813,7 @@ At least 55% accuracy: True</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("BXiJaK");
+   const containerDiv = document.getElementById("TcoWAY");
    let fig = null;
    
    function renderPlot() {
@@ -3913,9 +3908,10 @@ At least 55% accuracy: True</code></pre>
 
 </div>
 </div>
-<p>The Classification Report below is based on the model we ran above. It shows that the overall accuracy is 67%, which is above the threshold, but not necessarily something I would trust in production. The model is definitely biased toward predicting a respondent has an income of 50k or more per year, as all of the scores are higher in the 1 row (which is when the model predicted 50k+).</p>
-<p>The precision score for 50k or more is 0.69, which means that when the model predicts a respondent has an income of 50k or more, it is correct 69% of the time. The recall score is 0.87, which means that the model correctly identifies 87% of respondents who actually have an income of 50k or more. The f1-score is 0.77, which is a balance between precision and recall. Overall, the model performs better at predicting respondents with an income of 50k or more than those with an income below 50k.</p>
-<div id="1aedabe9" class="cell" data-execution_count="15">
+<p>The classification report below is based on the model we ran above. It shows that the overall accuracy is 67%, which is above the threshold, but not necessarily something that should be trusted in production. The model is definitely favours and performs better on the higher-income class, as all of the scores are higher in the 1 row (which is when the model predicted $50k+).</p>
+<p>The precision score for $50k or more is 0.69, which means that when the model predicts a respondent has an income of $50k or more, it is correct 69% of the time. The recall score is 0.87, which means that the model correctly identifies 87% of respondents who actually have an income of $50k or more. The F1-score is 0.77, which is a balance between precision and recall. Overall, the model performs better at predicting respondents with an income of $50k or more than those with an income below $50k.</p>
+<p>The lower-income class has a precision of 0.59, or 59%, and a recall of 0.33, or 33%. Its F1-score is 0.42, which is much lower than the higher-income class.</p>
+<div id="6b3b997b" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(metrics.classification_report(y_test, y_pred, zero_division<span class="op">=</span><span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3935,8 +3931,8 @@ weighted avg       0.66      0.67      0.65       135
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>The original goal of this analysis was to see if we could predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey. The model I build achieved an accuracy of 67%, which is above the threshold of 55%, so it does appear that there is some sort of correlation between the survey responses and income. However, the model is biased toward predicting a respondent has an income of 50k or more, which is not ideal. I feel that the model could be biased because of the missing data points, as I tended to drop them rather than fill with a mean or minimum.</p>
-<p>If I were to work further with this data, I might try finding if I can eliminate some of the bias by changing the features the model was allowed to use, or by changing the model parameters. I would also try filling null values with a different strategy. I wonder if minimum would create a more accurate result.</p>
+<p>The original goal of this analysis was to see if we could predict whether a survey respondent has an income of $50,000 or more based on their responses to a Star Wars survey. While it may appear that there may be some sort of correlation between the survey responses and income as the model achieved an accuracy of 67%, which is above the 55% threshold, there are other possible explanations for this result. The model is biased toward predicting a respondent has an income of $50k or more, which is not ideal. The model could be biased because of the missing data points, as they are dropped rather than filled with a mean or minimum. It’s also possible that the sample of respondents is not representative of the population, and was simply skewed toward higher-income respondents.</p>
+<p>If I were to work further with this data, I might investigate whether I can eliminate the difference in performance between classes by changing the features the model was allowed to use, or by changing the model parameters. I would also try filling null values with a different strategy. I wonder if filling null falues with minimum would create a more accurate result.</p>
 <p>Overall the main findings of this analysis are that there is a minor correlation between the survey responses and income, but the model is not accurate or precise enough for production use. Further work would need to be done to reduce the bias and improve overall accuracy.</p>
 </section>
 
